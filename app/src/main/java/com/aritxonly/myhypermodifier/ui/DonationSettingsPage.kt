@@ -44,9 +44,9 @@ import top.yukonga.miuix.kmp.basic.TabRow
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 private enum class DonationMethod(val label: String, val asset: String) {
-    WeChat("微信支付", "donation/wechat.png"),
-    Alipay("支付宝", "donation/alipay.jpg"),
-    TerryMiFan("微信", "donation/terrymifan.jpg"),
+    WeChat("WeChat Pay", "donation/wechat.png"),
+    Alipay("Alipay", "donation/alipay.jpg"),
+    TerryMiFan("WeChat", "donation/terrymifan.jpg"),
 }
 
 @Composable
@@ -56,12 +56,12 @@ internal fun DonationSettingsPage(padding: PaddingValues, onScroll: (Float) -> U
     SettingsScrollPage(padding, onScroll) {
         SettingsSection {
             Text(
-                "感谢你的支持",
+                "Спасибо за вашу поддержку",
                 style = MiuixTheme.textStyles.title3,
                 modifier = Modifier.padding(start = 22.dp, end = 22.dp, top = 20.dp),
             )
             Text(
-                "如果 HyperModifier 对你有所帮助，欢迎自愿捐赠，支持持续开发与维护。",
+                "Если HyperModifier оказался для вас полезным, вы можете добровольно поддержать автора для дальнейшей разработки и обновления модуля.",
                 style = MiuixTheme.textStyles.body2,
                 color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                 modifier = Modifier.padding(horizontal = 22.dp, vertical = 12.dp),
@@ -69,7 +69,7 @@ internal fun DonationSettingsPage(padding: PaddingValues, onScroll: (Float) -> U
         }
         // Use Miuix's plain TabRow: the glass wrapper would sample its own recorded page.
         TabRow(
-            tabs = listOf("微信支付", "支付宝"),
+            tabs = listOf("WeChat Pay", "Alipay"),
             selectedTabIndex = selected,
             onTabSelected = { selected = it },
             modifier = Modifier.padding(vertical = 8.dp),
@@ -119,13 +119,13 @@ private fun DonationCodeCard(context: Context, method: DonationMethod, modifier:
                         if (image != null) {
                             Image(
                                 bitmap = image,
-                                contentDescription = "${method.label}捐赠收款码",
+                                contentDescription = "QR-код для пожертвования через ${method.label}",
                                 modifier = Modifier.fillMaxSize(),
                                 contentScale = ContentScale.Fit,
                             )
                         } else {
                             Text(
-                                if (imageResult == null) "正在加载收款码…" else "收款码加载失败，请重新进入页面",
+                                if (imageResult == null) "Загрузка QR-кода…" else "Не удалось загрузить QR-код, перезайдите на страницу",
                                 style = MiuixTheme.textStyles.body2,
                                 modifier = Modifier.padding(22.dp),
                             )
@@ -135,13 +135,13 @@ private fun DonationCodeCard(context: Context, method: DonationMethod, modifier:
             }
         }
         Text(
-            "保存后，打开${method.label}扫一扫，从相册选择收款码。",
+            "После сохранения откройте сканер в ${method.label} и выберите QR-код из галереи.",
             style = MiuixTheme.textStyles.footnote1,
             color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
             modifier = Modifier.padding(horizontal = 8.dp, vertical = 10.dp),
         )
         TextButton(
-            text = if (saving) "正在保存…" else "保存收款码",
+            text = if (saving) "Сохранение…" else "Сохранить QR-код",
             modifier = Modifier.fillMaxWidth(),
             enabled = !saving,
             onClick = {
@@ -149,7 +149,7 @@ private fun DonationCodeCard(context: Context, method: DonationMethod, modifier:
                 scope.launch {
                     try {
                         val success = withContext(Dispatchers.IO) { saveDonationCode(context, method) }
-                        Toast.makeText(context, if (success) "收款码已保存到相册" else "保存失败，请重试", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, if (success) "QR-код сохранён в галерею" else "Ошибка сохранения, повторите попытку", Toast.LENGTH_SHORT).show()
                     } finally {
                         saving = false
                     }
