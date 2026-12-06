@@ -10,15 +10,15 @@ internal fun AlipaySettingsPage(
     update: (ModifierSettings) -> Unit,
     onScroll: (Float) -> Unit,
 ) = SettingsScrollPage(padding, onScroll) {
-    SettingsSection(topLabel = "支付宝 · 经典模式") {
+    SettingsSection(topLabel = "Alipay · Классический режим") {
         SettingsSwitchItem(
-            "柔光玻璃悬浮底栏", "保留原生图标与配色",
+            "Плавающая панель с эффектом матового стекла", "Сохранить оригинальные иконки и цвета",
             settings.alipayFloatingNavigationEnabled,
             { update(settings.copy(alipayFloatingNavigationEnabled = it)) },
         )
     }
-    SettingsSection(topLabel = "兼容性") {
-        SettingItem("当前适配版本", "12.12.36.8000（经典模式，待真机验证）")
-        SettingItem("首次启用", "选择支付宝作用域，首次启用后重启支付宝")
+    SettingsSection(topLabel = "Совместимость") {
+        SettingItem("Поддерживаемая версия", "12.12.36.8000 (классический режим, требует проверки на устройстве)")
+        SettingItem("Первый запуск", "Выберите Alipay в области применения LSPosed и перезапустите приложение")
     }
 }
