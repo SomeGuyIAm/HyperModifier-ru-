@@ -11,47 +11,47 @@ internal fun EcommerceSettingsPage(
     onScroll: (Float) -> Unit,
     onlyPackage: String? = null,
 ) = SettingsScrollPage(padding, onScroll) {
-    SettingsSection(topLabel = "购物与生活服务") {
+        SettingsSection(topLabel = "Покупки и сервисы") {
         if (onlyPackage == null || onlyPackage == ModuleScopePackage.PINDUODUO) SettingsSwitchItem(
-            "拼多多",
-            "保留原生 Tab、图标、角标与页面路由",
+            "Pinduoduo",
+            "Сохранить стандартные вкладки, иконки, значки уведомлений и навигацию",
             settings.pinduoduoFloatingNavigationEnabled,
             { update(settings.copy(pinduoduoFloatingNavigationEnabled = it)) },
         )
         if (onlyPackage == null || onlyPackage == ModuleScopePackage.TAOBAO) SettingsSwitchItem(
-            "淘宝",
-            "使用 TBFragmentTabHost 的官方点击链路",
+            "Taobao",
+            "Использовать официальный обработчик нажатий TBFragmentTabHost",
             settings.taobaoFloatingNavigationEnabled,
             { update(settings.copy(taobaoFloatingNavigationEnabled = it)) },
         )
         if (onlyPackage == null || onlyPackage == ModuleScopePackage.JINGDONG) SettingsSwitchItem(
-            "京东",
-            "使用 NavigationGroup 的官方点击链路",
+            "JD.com",
+            "Использовать официальный обработчик нажатий NavigationGroup",
             settings.jingdongFloatingNavigationEnabled,
             { update(settings.copy(jingdongFloatingNavigationEnabled = it)) },
         )
         if (onlyPackage == null || onlyPackage == ModuleScopePackage.XIANYU) SettingsSwitchItem(
-            "闲鱼",
-            "保留首页、附近、发布、消息和我的入口",
+            "Xianyu (Idle Fish)",
+            "Сохранить вкладки «Главная», «Рядом», «Публикация», «Сообщения» и «Профиль»",
             settings.xianyuFloatingNavigationEnabled,
             { update(settings.copy(xianyuFloatingNavigationEnabled = it)) },
         )
         if (onlyPackage == null || onlyPackage == ModuleScopePackage.DOUYIN_MALL) SettingsSwitchItem(
-            "抖音商城",
-            "按底部原生标签行适配，兼容商城页面路由",
+            "Douyin Mall",
+            "Адаптация под нижнюю панель вкладок, совместимо с навигацией магазина",
             settings.douyinMallFloatingNavigationEnabled,
             { update(settings.copy(douyinMallFloatingNavigationEnabled = it)) },
         )
         if (onlyPackage == null || onlyPackage == ModuleScopePackage.CAINIAO) SettingsSwitchItem(
-            "菜鸟",
-            "使用 NavigationView 的官方点击链路",
+            "Cainiao",
+            "Использовать официальный обработчик нажатий NavigationView",
             settings.cainiaoFloatingNavigationEnabled,
             { update(settings.copy(cainiaoFloatingNavigationEnabled = it)) },
         )
     }
-    SettingsSection(topLabel = "使用说明") {
-        SettingItem("首次启用", "在 LSPosed 中勾选对应应用，保存后强行停止并重新打开应用。")
-        SettingItem("适配基线", "拼多多 8.23.0、淘宝 10.65.10、京东 15.7.50、闲鱼 7.28.10、抖音商城 40.1.0、菜鸟 8.11.508")
-        SettingItem("版本变化", "若应用更新后隐藏或改名原生底栏，模块会尝试按底部标签行重新定位。")
+    SettingsSection(topLabel = "Инструкция") {
+        SettingItem("Первый запуск", "Выберите нужное приложение в LSPosed, принудительно остановите его и откройте заново.")
+        SettingItem("Поддерживаемые версии", "Pinduoduo 8.23.0, Taobao 10.65.10, JD.com 15.7.50, Xianyu 7.28.10, Douyin Mall 40.1.0, Cainiao 8.11.508")
+        SettingItem("Изменения в обновлениях", "Если после обновления приложения нижняя панель скроется или изменится, модуль попытается найти её заново.")
     }
 }
