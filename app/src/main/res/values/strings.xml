@@ -1,7 +1,7 @@
 <resources>
     <string name="app_name">HyperModifier</string>
-    <string name="module_description">柔光玻璃与系统界面外观调整</string>
-    <string name="navigation_system_ui">系统界面</string>
-    <string name="navigation_components">系统界面组件</string>
-    <string name="navigation_about">关于</string>
+    <string name="module_description">Матовое стекло и настройка внешнего вида системного интерфейса</string>
+    <string name="navigation_system_ui">Системный интерфейс</string>
+    <string name="navigation_components">Компоненты интерфейса</string>
+    <string name="navigation_about">О модуле</string>
 </resources>
