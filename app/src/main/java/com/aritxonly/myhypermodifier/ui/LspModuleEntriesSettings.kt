@@ -33,7 +33,7 @@ import top.yukonga.miuix.kmp.basic.PopupPositionProvider
 import top.yukonga.miuix.kmp.theme.LocalDismissState
 import top.yukonga.miuix.kmp.window.WindowListPopup
 
-internal val homeEntryPositions = listOf("device" to "设备信息分组", "top" to "顶部", "bottom" to "底部", "middle" to "中间")
+internal val homeEntryPositions = listOf("device" to "Раздел об устройстве", "top" to "Вверху", "bottom" to "Внизу", "middle" to "В середине")
 private data class VisibleModule(val entry: HomeModuleEntryConfig.Entry, val icon: ImageBitmap?)
 
 @Composable
@@ -77,12 +77,12 @@ internal fun HomeEntriesSettingsPage(
     val iconModifier = Modifier.size(32.dp).clip(RoundedCornerShape(9.dp))
     RefreshableSettingsContent(padding, refreshing, ::refresh) {
         SettingsScrollPage(padding, onScroll) {
-            SettingsSection(topLabel = "模块设置入口") {
+            SettingsSection(topLabel = "Пункты настроек модулей") {
                 EntryRow("HyperModifier", settings.settingsHomeEntryEnabled, settings.settingsHomeEntryPosition,
                     { update(settings.copy(settingsHomeEntryPosition = it)) }, { update(settings.copy(settingsHomeEntryEnabled = it)) }) {
                     Image(painterResource(R.drawable.ic_settings_hypermodifier), null, iconModifier)
                 }
-                EntryRow("LSPosed 管理器", settings.settingsModulesEntryEnabled, settings.settingsManagerEntryPosition,
+                EntryRow("Менеджер LSPosed", settings.settingsModulesEntryEnabled, settings.settingsManagerEntryPosition,
                     { update(settings.copy(settingsManagerEntryPosition = it)) }, { update(settings.copy(settingsModulesEntryEnabled = it)) }) {
                     Image(painterResource(R.drawable.ic_settings_lsposed), null, iconModifier)
                 }
@@ -103,9 +103,9 @@ internal fun HomeEntriesSettingsPage(
                         }
                     }
                 }
-                if (loading) SettingItem("正在读取模块…", "")
-                else if (error) SettingItem("无法读取模块列表，请下拉刷新重试", "", onClick = ::refresh)
-                else if (modules.isEmpty()) SettingItem("没有其他可打开设置界面的模块", "")
+                if (loading) SettingItem("Загрузка списка модулей…", "")
+                else if (error) SettingItem("Не удалось загрузить список модулей, потяните вниз для обновления", "", onClick = ::refresh)
+                else if (modules.isEmpty()) SettingItem("Нет других модулей с экраном настроек", "")
             }
         }
     }
@@ -119,7 +119,7 @@ private fun EntryRow(
     var expanded by remember { mutableStateOf(false) }
     LaunchedEffect(enabled) { if (!enabled) expanded = false }
     Box {
-        SettingItem(title, if (enabled) homeEntryPositions.firstOrNull { it.first == position }?.second ?: "中间" else "未启用",
+        SettingItem(title, if (enabled) homeEntryPositions.firstOrNull { it.first == position }?.second ?: "В середине" else "Отключено",
             onClick = if (enabled) ({ expanded = true }) else null,
             leadingContent = icon,
             trailingContent = {
