@@ -34,14 +34,14 @@ internal fun ModuleSettingsSection(containerAlpha: Float, onSettingsRestored: ()
                 Toast.makeText(context, success, Toast.LENGTH_LONG).show()
             } catch (error: Exception) {
                 if (error is kotlinx.coroutines.CancellationException) throw error
-                Toast.makeText(context, error.message ?: "操作失败", Toast.LENGTH_LONG).show()
+                Toast.makeText(context, error.message ?: "Ошибка операции", Toast.LENGTH_LONG).show()
             } finally { busy = false }
         }
     }
     val export = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
-        if (uri != null) runOperation("配置已备份") {
+        if (uri != null) runOperation("Настройки сохранены в резервную копию") {
             val encoded = SettingsBackupCodec.encode(ModifierSettingsStore.backupValues(appContext))
-            checkNotNull(appContext.contentResolver.openOutputStream(uri, "wt")) { "无法打开备份文件" }
+            checkNotNull(appContext.contentResolver.openOutputStream(uri, "wt")) { "Не удалось открыть файл резервной копии" }
                 .bufferedWriter(Charsets.UTF_8).use { it.write(encoded) }
         }
     }
@@ -51,38 +51,38 @@ internal fun ModuleSettingsSection(containerAlpha: Float, onSettingsRestored: ()
             scope.launch {
                 try {
                     val values = withContext(Dispatchers.IO) {
-                        val bytes = checkNotNull(appContext.contentResolver.openInputStream(uri)) { "无法打开备份文件" }
+                        val bytes = checkNotNull(appContext.contentResolver.openInputStream(uri)) { "Не удалось открыть файл резервной копии" }
                             .use { it.readNBytes(SettingsBackupCodec.MAX_BYTES + 1) }
-                        require(bytes.size <= SettingsBackupCodec.MAX_BYTES) { "备份文件过大" }
+                        require(bytes.size <= SettingsBackupCodec.MAX_BYTES) { "Файл резервной копии слишком велик" }
                         SettingsBackupCodec.decode(bytes.toString(Charsets.UTF_8), ModifierSettingsStore.backupSchema())
                     }
                     pendingRestore = values
                 } catch (error: Exception) {
                     if (error is kotlinx.coroutines.CancellationException) throw error
-                    Toast.makeText(context, error.message ?: "无法读取备份", Toast.LENGTH_LONG).show()
+                    Toast.makeText(context, error.message ?: "Не удалось прочитать резервную копию", Toast.LENGTH_LONG).show()
                 } finally { busy = false }
             }
         }
     }
-    SettingsSection(topLabel = "模块设置", containerAlpha = containerAlpha) {
+    SettingsSection(topLabel = "Настройки модуля", containerAlpha = containerAlpha) {
         deviceModeContent()
-        SettingsSwitchItem("隐藏桌面图标", "可从 LSPosed 或拨号 *#*#${ModuleLauncher.CODE}#*#* 打开", hidden, { checked ->
-            if (checked) confirmHide = true else runOperation("桌面图标已显示") {
+        SettingsSwitchItem("Скрыть иконку с рабочего стола", "Можно открыть через LSPosed или набрав *#*#${ModuleLauncher.CODE}#*#* в звонилке", hidden, { checked ->
+            if (checked) confirmHide = true else runOperation("Иконка на рабочем столе отображается") {
                 ModuleLauncher.setHidden(appContext, false)
                 withContext(Dispatchers.Main) { hidden = false }
             }
         }, enabled = !busy)
-        SettingItem("备份配置", if (busy) "正在处理…" else "包含自定义图片", enabled = !busy,
+        SettingItem("Резервное копирование настроек", if (busy) "Обработка…" else "Включая пользовательские изображения", enabled = !busy,
             onClick = { export.launch("HyperModifier-${BuildConfig.VERSION_NAME}.json") })
-        SettingItem("恢复配置", "覆盖备份中的配置项", enabled = !busy,
+        SettingItem("Восстановление настроек", "Перезаписать параметры из резервной копии", enabled = !busy,
             onClick = { restore.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) })
     }
-    if (confirmHide) DeadlinerMiuixDialog(true, "隐藏桌面图标", "隐藏后可从 LSPosed 或拨号 *#*#${ModuleLauncher.CODE}#*#* 打开。", { confirmHide = false }) {
+    if (confirmHide) DeadlinerMiuixDialog(true, "Скрыть иконку с рабочего стола", "После скрытия модуль можно будет открыть через LSPosed или набрав *#*#${ModuleLauncher.CODE}#*#* в приложении «Телефон».", { confirmHide = false }) {
         Row(Modifier.fillMaxWidth().padding(top = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            TextButton("取消", { confirmHide = false }, modifier = Modifier.weight(1f))
-            TextButton("隐藏", {
+            TextButton("Отмена", { confirmHide = false }, modifier = Modifier.weight(1f))
+            TextButton("Скрыть", {
                 confirmHide = false
-                runOperation("桌面图标已隐藏") {
+                runOperation("Иконка скрыта с рабочего стола") {
                     ModuleLauncher.setHidden(appContext, true)
                     withContext(Dispatchers.Main) { hidden = true }
                 }
@@ -90,12 +90,12 @@ internal fun ModuleSettingsSection(containerAlpha: Float, onSettingsRestored: ()
         }
     }
     pendingRestore?.let { values ->
-        DeadlinerMiuixDialog(true, "恢复配置", "将覆盖 ${values.size} 项配置，部分功能需重启对应应用。", { pendingRestore = null }) {
+        DeadlinerMiuixDialog(true, "Восстановление настроек", "Будет перезаписано параметров: ${values.size}. Для некоторых функций потребуется перезапуск соответствующих приложений.", { pendingRestore = null }) {
             Row(Modifier.fillMaxWidth().padding(top = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                TextButton("取消", { pendingRestore = null }, modifier = Modifier.weight(1f))
-                TextButton("恢复", {
+                TextButton("Отмена", { pendingRestore = null }, modifier = Modifier.weight(1f))
+                TextButton("Восстановить", {
                     pendingRestore = null
-                    runOperation("配置已恢复；请按需重启对应作用域") {
+                    runOperation("Настройки восстановлены; перезапустите нужные приложения из области применения (Scope)") {
                         ModifierSettingsStore.restoreBackup(appContext, values)
                         withContext(Dispatchers.Main) { onSettingsRestored() }
                     }
