@@ -56,7 +56,7 @@ internal fun NetworkActivityOffsetSetting(
         DeadlinerMiuixDialog(
             show = true,
             title = label,
-            summary = "范围：−${display(limit)}～${display(limit)} dp",
+            summary = "Диапазон: −${display(limit)}～${display(limit)} dp",
             onDismissRequest = { editing = false },
         ) {
             Column(Modifier.fillMaxWidth()) {
@@ -64,12 +64,12 @@ internal fun NetworkActivityOffsetSetting(
                     value = draft,
                     onValueChange = { draft = it },
                     modifier = Modifier.fillMaxWidth(),
-                    label = "偏移（dp）",
+                    label = "Смещение (dp)",
                     singleLine = true,
                 )
                 if (parsed == null) {
                     Text(
-                        "请输入 −${display(limit)}～${display(limit)} 之间的有效数字。",
+                        "Введите корректное число от −${display(limit)} до ${display(limit)}.",
                         color = MiuixTheme.colorScheme.error,
                         style = MiuixTheme.textStyles.footnote1,
                         modifier = Modifier.padding(top = 8.dp),
@@ -79,7 +79,7 @@ internal fun NetworkActivityOffsetSetting(
                     modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    TextButton("取消", { editing = false }, modifier = Modifier.weight(1f))
+                    TextButton("Отмена", { editing = false }, modifier = Modifier.weight(1f))
                     Button(
                         onClick = {
                             parsed?.let(onValueChange)
@@ -88,7 +88,7 @@ internal fun NetworkActivityOffsetSetting(
                         enabled = parsed != null,
                         modifier = Modifier.weight(1f),
                         colors = ButtonDefaults.buttonColorsPrimary(),
-                    ) { Text("保存") }
+                    ) { Text("Сохранить") }
                 }
             }
         }
