@@ -1335,19 +1335,19 @@ private fun HomeDashboardPage(
         return
     }
     SettingsScrollPage(padding, {}, scrollState) {
-    if (showHeading) Text(if (selectedSection == 0) "柔光玻璃" else "系统界面",
+    if (showHeading) Text(if (selectedSection == 0) "Матовое стекло" else "Системный интерфейс",
         style = MiuixTheme.textStyles.title2, modifier = Modifier.padding(vertical = 12.dp))
     if (selectedSection == 0) SettingsSection {
         NavigationSettingItem(
-            "捐赠",
-            "支持 HyperModifier 的持续开发",
+            "Поддержать автора",
+            "Поддержать дальнейшую разработку HyperModifier",
             onClick = { onNavigate(SettingsDestination.Donation) },
             leadingContent = { HomeSystemIcon(R.drawable.ic_home_donation, Color(0xFFC52C79)) },
         )
     }
     if (selectedSection == 0) {
         SettingsSection {
-            NavigationSettingItem("底栏柔光玻璃参数调节", "预览与自定义", onClick = { onNavigate(SettingsDestination.NavigationGlass) })
+            NavigationSettingItem("Параметры матового стекла нижней панели", "Предпросмотр и настройка", onClick = { onNavigate(SettingsDestination.NavigationGlass) })
         }
         InstalledGlassApplications(onNavigate)
 
@@ -1356,27 +1356,27 @@ private fun HomeDashboardPage(
         SystemHookStatus(settings) { onNavigate(SettingsDestination.Compatibility) }
         SettingsSection {
             NavigationSettingItem(
-                "通知/控制中心",
+                "Центр уведомлений и управления",
                 "",
                 onClick = { onNavigate(SettingsDestination.NotificationsControlCenter) },
                 leadingContent = { HomeSystemIcon(R.drawable.ic_home_bottom_panel_close, Color(0xFF2565E8)) },
             )
             NavigationSettingItem(
-                "悬浮通知",
+                "Всплывающие уведомления",
                 "",
                 onClick = { onNavigate(SettingsDestination.HeadsUpNotifications) },
                 leadingContent = { HomeSystemIcon(R.drawable.ic_home_notifications_active, Color(0xFFC94E08)) },
             )
-            NavigationSettingItem("全局玻璃材质与模糊", "", onClick = { onNavigate(SettingsDestination.GlobalMaterialBlur) }, leadingContent = { HomeSystemIcon(R.drawable.ic_home_apps, Color(0xFF5276C7)) })
-            NavigationSettingItem("超级岛与媒体组件", "", onClick = { onNavigate(SettingsDestination.Media) }, leadingContent = { HomeSystemIcon(R.drawable.ic_home_music_note, Color(0xFF843AD4)) })
-            NavigationSettingItem("锁屏", "", onClick = { onNavigate(SettingsDestination.Lockscreen) }, leadingContent = { HomeSystemIcon(R.drawable.ic_home_lock, Color(0xFF008F7D)) })
-            NavigationSettingItem("系统桌面", "", onClick = { onNavigate(SettingsDestination.Desktop) }, leadingContent = { HomeSystemIcon(R.drawable.ic_home_home, Color(0xFF5276C7)) })
-            NavigationSettingItem("状态栏", "", onClick = { onNavigate(SettingsDestination.StatusBar) }, leadingContent = { HomeSystemIcon(R.drawable.ic_home_signal_cellular_alt, Color(0xFF087EBA)) })
-            NavigationSettingItem("手势提示线", "", onClick = { onNavigate(SettingsDestination.GestureHandle) }, leadingContent = { HomeSystemIcon(R.drawable.ic_home_gesture_handle, Color(0xFF5276C7)) })
-            NavigationSettingItem("系统设置", "", onClick = { onNavigate(SettingsDestination.AboutPhone) }, leadingContent = { HomeSystemIcon(R.drawable.ic_home_settings, Color(0xFF607D8B)) })
-            NavigationSettingItem("快捷键", "", onClick = { onNavigate(SettingsDestination.KeyShortcuts) }, leadingContent = { HomeSystemIcon(R.drawable.ic_home_mobile_arrow_up_right, Color(0xFFC52C79)) })
-            NavigationSettingItem("音量面板", "", onClick = { onNavigate(SettingsDestination.Volume) }, leadingContent = { HomeSystemIcon(R.drawable.ic_home_volume_up, Color(0xFFC52C79)) })
-            NavigationSettingItem("折叠屏专区", "", onClick = { onNavigate(SettingsDestination.Foldables) }, leadingContent = { HomeSystemIcon(R.drawable.ic_home_foldable, Color(0xFF5276C7)) })
+            NavigationSettingItem("Глобальное стекло и размытие", "", onClick = { onNavigate(SettingsDestination.GlobalMaterialBlur) }, leadingContent = { HomeSystemIcon(R.drawable.ic_home_apps, Color(0xFF5276C7)) })
+            NavigationSettingItem("Super Island и медиа-виджеты", "", onClick = { onNavigate(SettingsDestination.Media) }, leadingContent = { HomeSystemIcon(R.drawable.ic_home_music_note, Color(0xFF843AD4)) })
+            NavigationSettingItem("Экран блокировки", "", onClick = { onNavigate(SettingsDestination.Lockscreen) }, leadingContent = { HomeSystemIcon(R.drawable.ic_home_lock, Color(0xFF008F7D)) })
+            NavigationSettingItem("Рабочий стол", "", onClick = { onNavigate(SettingsDestination.Desktop) }, leadingContent = { HomeSystemIcon(R.drawable.ic_home_home, Color(0xFF5276C7)) })
+            NavigationSettingItem("Строка состояния", "", onClick = { onNavigate(SettingsDestination.StatusBar) }, leadingContent = { HomeSystemIcon(R.drawable.ic_home_signal_cellular_alt, Color(0xFF087EBA)) })
+            NavigationSettingItem("Индикатор жестов", "", onClick = { onNavigate(SettingsDestination.GestureHandle) }, leadingContent = { HomeSystemIcon(R.drawable.ic_home_gesture_handle, Color(0xFF5276C7)) })
+            NavigationSettingItem("Системные настройки", "", onClick = { onNavigate(SettingsDestination.AboutPhone) }, leadingContent = { HomeSystemIcon(R.drawable.ic_home_settings, Color(0xFF607D8B)) })
+            NavigationSettingItem("Комбинации клавиш", "", onClick = { onNavigate(SettingsDestination.KeyShortcuts) }, leadingContent = { HomeSystemIcon(R.drawable.ic_home_mobile_arrow_up_right, Color(0xFFC52C79)) })
+            NavigationSettingItem("Панель громкости", "", onClick = { onNavigate(SettingsDestination.Volume) }, leadingContent = { HomeSystemIcon(R.drawable.ic_home_volume_up, Color(0xFFC52C79)) })
+            NavigationSettingItem("Складные устройства", "", onClick = { onNavigate(SettingsDestination.Foldables) }, leadingContent = { HomeSystemIcon(R.drawable.ic_home_foldable, Color(0xFF5276C7)) })
         }
     }
 }
@@ -1408,14 +1408,14 @@ internal fun DeviceModeStatusCard(
         .distinct()
         .joinToString(" / ")
     val source = if (automatic) {
-        "自动识别"
+        "Автоопределение"
     } else {
-        "手动覆盖 · 自动识别为${workModeLabel(detected)}模式"
+        "Ручной выбор · автоопределён режим: ${workModeLabel(detected)}"
     }
 
     androidx.compose.runtime.CompositionLocalProvider {
         SettingItem(
-            headlineText = "当前：${workModeLabel(effective)}模式",
+            headlineText = "Текущий режим: ${workModeLabel(effective)}",
             supportingText = listOf(source, deviceIdentity)
                 .filter { it.isNotBlank() }
                 .joinToString(" · "),
@@ -1427,7 +1427,7 @@ internal fun DeviceModeStatusCard(
                         .padding(horizontal = 10.dp, vertical = 5.dp),
                 ) {
                     Text(
-                        text = if (automatic) "自动" else "手动",
+                        text = if (automatic) "Авто" else "Вручную",
                         color = badgeContent,
                         style = MiuixTheme.textStyles.footnote1,
                     )
@@ -1435,9 +1435,9 @@ internal fun DeviceModeStatusCard(
             },
         )
         WindowDropdownPreference(
-            title = "设备工作模式",
-            summary = "识别不准时可手动覆盖；重启系统界面和相关应用，系统框架适配需重启手机",
-            items = listOf("自动识别", "手机模式", "折叠屏模式", "平板模式"),
+            title = "Режим работы устройства",
+            summary = "При неверном автоопределении можно задать вручную; перезапустите SystemUI и нужные приложения (для системного фреймворка нужна перезагрузка телефона)",
+            items = listOf("Автоопределение", "Смартфон", "Складное устройство", "Планшет"),
             selectedIndex = override,
             onSelectedIndexChange = {
                 update(settings.copy(
@@ -1449,9 +1449,9 @@ internal fun DeviceModeStatusCard(
 }
 
 private fun workModeLabel(mode: Int): String = when (mode) {
-    LargeScreenDevicePolicy.FOLDABLE -> "折叠屏"
-    LargeScreenDevicePolicy.TABLET -> "平板"
-    else -> "手机"
+    LargeScreenDevicePolicy.FOLDABLE -> "Складное устройство"
+    LargeScreenDevicePolicy.TABLET -> "Планшет"
+    else -> "Смартфон"
 }
 
 @Composable
@@ -1511,14 +1511,14 @@ private fun ModuleStatusHero(
                 style = MiuixTheme.textStyles.title3,
             )
             Text(
-                text = "版本：${BuildConfig.VERSION_NAME} · 兼容与恢复",
+                text = "Версия: ${BuildConfig.VERSION_NAME} · Совместимость и восстановление",
                 color = foreground,
                 style = MiuixTheme.textStyles.body2,
                 modifier = Modifier.padding(top = 6.dp),
             )
             Spacer(Modifier.height(20.dp))
             Text(
-                text = "${health.summary} · 点击查看与恢复",
+                text = "${health.summary} · Нажмите для просмотра и восстановления",
                 color = foreground,
                 style = MiuixTheme.textStyles.body2,
             )
@@ -1540,9 +1540,9 @@ private fun ScopeStatusItem(
             Text(appName, style = MiuixTheme.textStyles.body1)
             Text(
                 when {
-                    !hasModification -> "未配置"
-                    isActive -> "已激活"
-                    else -> "未激活"
+                    !hasModification -> "Не настроено"
+                    isActive -> "Активно"
+                    else -> "Не активно"
                 },
                 color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                 style = MiuixTheme.textStyles.footnote1,
@@ -1551,7 +1551,7 @@ private fun ScopeStatusItem(
         }
         Icon(
             painter = painterResource(if (isActive) R.drawable.ic_scope_enabled else R.drawable.ic_scope_disabled),
-            contentDescription = if (isActive) "$appName 作用域已激活" else "$appName 作用域未激活",
+            contentDescription = if (isActive) "Область применения $appName активна" else "Область применения $appName не активна",
             tint = if (isActive) MiuixTheme.colorScheme.primary else MiuixTheme.colorScheme.onSurfaceVariantActions,
             modifier = Modifier.size(22.dp),
         )
@@ -1563,8 +1563,8 @@ internal fun ScopeStatusSection(settings: ModifierSettings, containerAlpha: Floa
     val framework by ModuleFrameworkState.snapshot
     val scopes = remember(settings, framework) { scopeStatuses(settings, framework).filter { it.packageName != ModuleScopePackage.PILIPLUS } }
     var expanded by remember { mutableStateOf(false) }
-    SettingsSection(topLabel = "作用域状态", containerAlpha = containerAlpha) {
-        NavigationSettingItem("查看作用域", "${scopes.count { it.isActive && it.hasModification }}/${scopes.count { it.hasModification }} 个已修改作用域激活",
+    SettingsSection(topLabel = "Статус областей применения (Scope)", containerAlpha = containerAlpha) {
+        NavigationSettingItem("Просмотреть области применения", "Активно ${scopes.count { it.isActive && it.hasModification }}/${scopes.count { it.hasModification }} изменённых областей",
             onClick = { expanded = !expanded })
         if (expanded) scopes.filter { it.packageName != ModuleScopePackage.PILIPLUS }.forEach {
             ScopeStatusItem(it.appName, it.hasModification, it.isActive)
