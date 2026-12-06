@@ -111,30 +111,30 @@ internal fun NotificationControlCenterSettingsPage(
     onOpenGlobalMaterialBlur: () -> Unit,
     onScroll: (Float) -> Unit,
 ) = SettingsScrollPage(padding, onScroll) {
-    SettingsSection(topLabel = "材质兼容性") {
+    SettingsSection(topLabel = "Совместимость материалов") {
         SettingsSwitchItem(
-            "停用卡片玻璃 Hook",
-            "与 HyperLight 等材质模块冲突时开启，需重启 SystemUI",
+            "Отключить Hook стекла карточек",
+            "Включите при конфликте с HyperLight или другими модулями материалов (требуется перезапуск SystemUI)",
             settings.disableShadeGlassHooks,
             { update(settings.copy(disableShadeGlassHooks = it)) },
         )
     }
-    SettingsSection(topLabel = "卡片柔光玻璃") {
+    SettingsSection(topLabel = "Матовое стекло карточек") {
         NavigationSettingItem(
-            title = "卡片柔光玻璃",
-            summary = if (settings.disableShadeGlassHooks) "玻璃 Hook 已停用" else "",
+            title = "Матовое стекло карточек",
+            summary = if (settings.disableShadeGlassHooks) "Hook стекла отключён" else "",
             onClick = onOpenCardGlassSettings,
         )
     }
-    SettingsSection(topLabel = "通知中心时钟") {
+    SettingsSection(topLabel = "Часы в Центре уведомлений") {
         SettingsSwitchItem(
-            "时间显示秒数",
-            "独立于状态栏显秒",
+            "Показывать секунды",
+            "Независимо от отображения секунд в строке состояния",
             settings.notificationClockShowSeconds,
             { update(settings.copy(notificationClockShowSeconds = it)) },
         )
     }
-    SettingsSection(topLabel = "通知中心") {
+    SettingsSection(topLabel = "Центр уведомлений") {
         NotificationWidthSettings(
             enabled = settings.notificationMaxWidthEnabled,
             mode = settings.notificationWidthMode,
@@ -145,39 +145,39 @@ internal fun NotificationControlCenterSettingsPage(
             onWidth = { update(settings.copy(notificationMaxWidth = it)) },
             onMargin = { update(settings.copy(notificationSideMargin = it)) },
         )
-        SettingsSwitchItem("通知圆角", "", settings.notificationsEnabled, { update(settings.copy(notificationsEnabled = it)) })
-        SettingsSliderItemWithLabel("圆角大小", settings.notificationRadius, 12f..48f, { update(settings.copy(notificationRadius = it)) }, steps = 17, enabled = settings.notificationsEnabled)
+        SettingsSwitchItem("Скругление углов уведомлений", "", settings.notificationsEnabled, { update(settings.copy(notificationsEnabled = it)) })
+        SettingsSliderItemWithLabel("Радиус скругления", settings.notificationRadius, 12f..48f, { update(settings.copy(notificationRadius = it)) }, steps = 17, enabled = settings.notificationsEnabled)
     }
-    SettingsSection(topLabel = "控制中心") {
-        SettingsSwitchItem("控制中心圆角", "", settings.controlCenterEnabled, { update(settings.copy(controlCenterEnabled = it)) })
-        SettingsSliderItemWithLabel("圆角大小", settings.controlCenterRadius, 12f..48f, { update(settings.copy(controlCenterRadius = it)) }, steps = 17, enabled = settings.controlCenterEnabled)
+    SettingsSection(topLabel = "Центр управления") {
+        SettingsSwitchItem("Скругление углов Центра управления", "", settings.controlCenterEnabled, { update(settings.copy(controlCenterEnabled = it)) })
+        SettingsSliderItemWithLabel("Радиус скругления", settings.controlCenterRadius, 12f..48f, { update(settings.copy(controlCenterRadius = it)) }, steps = 17, enabled = settings.controlCenterEnabled)
     }
-    SettingsSection(topLabel = "控制中心圆角细节") {
+    SettingsSection(topLabel = "Детальная настройка углов Центра управления") {
         SettingsSwitchItem(
-            "独立圆角",
+            "Раздельное скругление",
             "",
             settings.advancedControlCenterCorners,
             { update(settings.copy(advancedControlCenterCorners = it)) },
             enabled = settings.controlCenterEnabled,
         )
         if (settings.advancedControlCenterCorners) {
-            SettingsSliderItemWithLabel("快捷图标", settings.controlCenterTileRadius, 0f..64f, { update(settings.copy(controlCenterTileRadius = it)) }, steps = 63, enabled = settings.controlCenterEnabled)
-            SettingsSliderItemWithLabel("卡片（含二级菜单）", settings.controlCenterCardRadius, 0f..64f, { update(settings.copy(controlCenterCardRadius = it)) }, steps = 63, enabled = settings.controlCenterEnabled)
-            SettingsSliderItemWithLabel("主滑杆", settings.controlCenterSliderRadius, 0f..64f, { update(settings.copy(controlCenterSliderRadius = it)) }, steps = 63, enabled = settings.controlCenterEnabled)
-            SettingsSliderItemWithLabel("详情滑杆", settings.controlCenterDetailSliderRadius, 0f..64f, { update(settings.copy(controlCenterDetailSliderRadius = it)) }, steps = 63, enabled = settings.controlCenterEnabled)
-            SettingsSliderItemWithLabel("控制中心媒体", settings.controlCenterMediaRadius, 0f..64f, { update(settings.copy(controlCenterMediaRadius = it)) }, steps = 63, enabled = settings.controlCenterEnabled)
-            SettingsSliderItemWithLabel("外部入口", settings.controlCenterExternalEntryRadius, 0f..64f, { update(settings.copy(controlCenterExternalEntryRadius = it)) }, steps = 63, enabled = settings.controlCenterEnabled)
+            SettingsSliderItemWithLabel("Плитки быстрых настроек", settings.controlCenterTileRadius, 0f..64f, { update(settings.copy(controlCenterTileRadius = it)) }, steps = 63, enabled = settings.controlCenterEnabled)
+            SettingsSliderItemWithLabel("Карточки (включая подменю)", settings.controlCenterCardRadius, 0f..64f, { update(settings.copy(controlCenterCardRadius = it)) }, steps = 63, enabled = settings.controlCenterEnabled)
+            SettingsSliderItemWithLabel("Главные ползунки", settings.controlCenterSliderRadius, 0f..64f, { update(settings.copy(controlCenterSliderRadius = it)) }, steps = 63, enabled = settings.controlCenterEnabled)
+            SettingsSliderItemWithLabel("Ползунки в детальном меню", settings.controlCenterDetailSliderRadius, 0f..64f, { update(settings.copy(controlCenterDetailSliderRadius = it)) }, steps = 63, enabled = settings.controlCenterEnabled)
+            SettingsSliderItemWithLabel("Медиаплеер Центра управления", settings.controlCenterMediaRadius, 0f..64f, { update(settings.copy(controlCenterMediaRadius = it)) }, steps = 63, enabled = settings.controlCenterEnabled)
+            SettingsSliderItemWithLabel("Внешние кнопки/входы", settings.controlCenterExternalEntryRadius, 0f..64f, { update(settings.copy(controlCenterExternalEntryRadius = it)) }, steps = 63, enabled = settings.controlCenterEnabled)
         }
     }
-    SettingsSection(topLabel = "小米互联服务") {
+    SettingsSection(topLabel = "Xiaomi Interconnectivity (MiLink)") {
         SettingsSwitchItem(
-            "融合设备中心卡片圆角",
+            "Скругление карточек Центра устройств",
             "",
             settings.miLinkMainCardsEnabled,
             { update(settings.copy(miLinkMainCardsEnabled = it)) },
         )
         SettingsSliderItemWithLabel(
-            "圆角大小",
+            "Радиус скругления",
             settings.miLinkMainCardRadius,
             0f..48f,
             { update(settings.copy(miLinkMainCardRadius = it)) },
@@ -197,21 +197,21 @@ internal fun HeadsUpNotificationsSettingsPage(
     onOpenGlobalMaterialBlur: () -> Unit,
     onScroll: (Float) -> Unit,
 ) = SettingsScrollPage(padding, onScroll) {
-    SettingsSection(topLabel = "悬浮通知小窗") {
+    SettingsSection(topLabel = "Всплывающие уведомления (мини-окно)") {
         SettingsSwitchItem(
-            "隐藏底部提示横条",
+            "Скрыть нижнюю полосу-подсказку",
             "",
             settings.hideHeadsUpMiniBar,
             { update(settings.copy(hideHeadsUpMiniBar = it)) },
         )
         SettingsSwitchItem(
-            "自定义小窗通知底边距",
+            "Свой нижний отступ мини-окна",
             "",
             settings.headsUpBottomMarginEnabled,
             { update(settings.copy(headsUpBottomMarginEnabled = it)) },
         )
         SettingsSliderItemWithLabel(
-            label = "通知内容底部边距",
+            label = "Нижний отступ содержимого уведомления",
             value = settings.headsUpBottomMarginDp,
             valueRange = 0f..32f,
             onValueChange = { update(settings.copy(headsUpBottomMarginDp = it)) },
@@ -221,9 +221,9 @@ internal fun HeadsUpNotificationsSettingsPage(
         )
     }
     GlobalMaterialBlurEntry(settings, onOpenGlobalMaterialBlur)
-    SettingsSection(topLabel = "悬浮通知柔光玻璃") {
+    SettingsSection(topLabel = "Матовое стекло всплывающих уведомлений") {
         NavigationSettingItem(
-            title = "悬浮通知柔光玻璃",
+            title = "Матовое стекло всплывающих уведомлений",
             summary = "",
             onClick = onOpenHeadsUpGlassSettings,
         )
@@ -244,25 +244,25 @@ internal fun HeadsUpGlassSettingsPage(
     scope: GlassParameterScope = GlassParameterScope.HeadsUp,
     onScroll: (Float) -> Unit,
 ) = SettingsScrollPage(padding, onScroll) {
-    SettingsSection(topLabel = "使用方式") {
+    SettingsSection(topLabel = "Режим работы") {
         SettingsSwitchItem(
-            label = "启用自定义参数",
+            label = "Включить пользовательские параметры",
             supportingText = "",
             checked = scope.enabled(settings),
             onCheckedChange = { update(scope.setEnabled(settings, it)) },
             enabled = scope != GlassParameterScope.ShadeCards || !settings.disableShadeGlassHooks,
         )
     }
-    SettingsSection(topLabel = "预设") {
+    SettingsSection(topLabel = "Пресеты") {
         val usingModulePreset = scope.enabled(settings) &&
             scope.serialized(settings, false) == HeadsUpGlassParameters.serialize(scope.defaults(false)) &&
             scope.serialized(settings, true) == HeadsUpGlassParameters.serialize(scope.defaults(true))
         val usingSystemPreset = !scope.enabled(settings)
         Text(
             when {
-                usingModulePreset -> if (scope == GlassParameterScope.ShadeCards) "当前：原生基准，尚未增加参数偏移。" else "当前柔光参数：模块默认。亮色与暗色分别应用。"
-                usingSystemPreset -> if (scope == GlassParameterScope.ShadeCards && settings.disableShadeGlassHooks) "当前：兼容模式，玻璃材质 Hook 已停用。预设操作只保存参数，不会重新启用 Hook。" else "当前：系统默认。自定义参数已保留，可随时重新启用。"
-                else -> if (scope == GlassParameterScope.ShadeCards) "当前：自定义。亮暗模式共用参数，原生基准会恢复零偏移，不更改全局模糊。" else "当前：自定义。应用模块默认会重置亮色与暗色参数。"
+                usingModulePreset -> if (scope == GlassParameterScope.ShadeCards) "Текущий: базовый системный профиль, смещения параметров ещё не добавлены." else "Текущие параметры: по умолчанию от модуля. Применяются раздельно для светлой и тёмной тем."
+                usingSystemPreset -> if (scope == GlassParameterScope.ShadeCards && settings.disableShadeGlassHooks) "Текущий: режим совместимости, Hook стеклянных материалов отключён. Действия с пресетами только сохраняют параметры и не включают Hook заново." else "Текущий: системный по умолчанию. Пользовательские параметры сохранены и могут быть включены в любой момент."
+                else -> if (scope == GlassParameterScope.ShadeCards) "Текущий: пользовательский. Общие параметры для светлой и тёмной тем; сброс на базовый профиль обнулит смещения, не затрагивая глобальное размытие." else "Текущий: пользовательский. Применение настроек модуля сбросит параметры для светлой и тёмной тем."
             },
             color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
             style = MiuixTheme.textStyles.footnote1,
@@ -275,7 +275,7 @@ internal fun HeadsUpGlassSettingsPage(
             Button(
                 onClick = { update(scope.moduleDefault(settings)) },
                 modifier = Modifier.weight(1f),
-            ) { Text(if (scope == GlassParameterScope.ShadeCards) "原生基准" else "模块默认") }
+            ) { Text(if (scope == GlassParameterScope.ShadeCards) "Системный профиль" else "По умолчанию (модуль)") }
             Button(
                 onClick = { update(scope.systemDefault(settings)) },
                 modifier = Modifier.weight(1f),
