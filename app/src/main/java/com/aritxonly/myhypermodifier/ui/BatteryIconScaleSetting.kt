@@ -35,7 +35,7 @@ internal fun BatteryIconScaleSetting(
     var editing by remember { mutableStateOf(false) }
     var draft by remember { mutableStateOf("") }
     SettingsSliderItemWithLabel(
-        label = "图标缩放",
+        label = "Масштаб иконки",
         value = safeValue,
         valueRange = StatusBarBatteryIconSizePolicy.MIN..StatusBarBatteryIconSizePolicy.MAX,
         onValueChange = {
@@ -55,8 +55,8 @@ internal fun BatteryIconScaleSetting(
         }?.let { StatusBarBatteryIconSizePolicy.normalize(it) }
         DeadlinerMiuixDialog(
             show = true,
-            title = "电池图标大小",
-            summary = "范围：0.500x～2.000x，精确到 0.001x",
+            title = "Размер иконки батареи",
+            summary = "Диапазон: 0.500x～2.000x, с точностью до 0.001x",
             onDismissRequest = { editing = false },
         ) {
             Column(Modifier.fillMaxWidth()) {
@@ -64,12 +64,12 @@ internal fun BatteryIconScaleSetting(
                     value = draft,
                     onValueChange = { draft = it },
                     modifier = Modifier.fillMaxWidth(),
-                    label = "缩放比例",
+                    label = "Коэффициент масштабирования",
                     singleLine = true,
                 )
                 if (parsed == null) {
                     Text(
-                        "请输入 0.500～2.000 之间的有效数值。",
+                        "Введите корректное значение от 0.500 до 2.000.",
                         color = MiuixTheme.colorScheme.error,
                         style = MiuixTheme.textStyles.footnote1,
                         modifier = Modifier.padding(top = 8.dp),
@@ -79,7 +79,7 @@ internal fun BatteryIconScaleSetting(
                     modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    TextButton("取消", { editing = false }, modifier = Modifier.weight(1f))
+                    TextButton("Отмена", { editing = false }, modifier = Modifier.weight(1f))
                     Button(
                         onClick = {
                             parsed?.let(onValueChange)
@@ -88,7 +88,7 @@ internal fun BatteryIconScaleSetting(
                         enabled = parsed != null,
                         modifier = Modifier.weight(1f),
                         colors = ButtonDefaults.buttonColorsPrimary(),
-                    ) { Text("保存") }
+                    ) { Text("Сохранить") }
                 }
             }
         }
