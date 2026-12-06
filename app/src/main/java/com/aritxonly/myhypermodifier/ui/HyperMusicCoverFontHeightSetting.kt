@@ -24,10 +24,10 @@ internal fun HyperMusicCoverFontHeightSetting(
     value: Float,
     onValueChange: (Float) -> Unit,
     enabled: Boolean,
-    label: String = "字体高度",
+    label: String = "Высота шрифта",
     defaultValue: Float = 28f,
-    summary: String = "点击输入数值，支持负数和小数；默认 28",
-    inputSummary: String = "直接输入原生字体高度数值，支持负数和小数。实际字形由系统字体决定。",
+    summary: String = "Нажмите для ввода значения (поддерживаются отрицательные и дробные числа); по умолчанию 28",
+    inputSummary: String = "Введите исходное значение высоты шрифта (поддерживаются отрицательные и дробные числа). Фактическое начертание зависит от системного шрифта.",
     positiveOnly: Boolean = false,
 ) {
     var editing by remember { mutableStateOf(false) }
@@ -49,16 +49,16 @@ internal fun HyperMusicCoverFontHeightSetting(
             Column(Modifier.fillMaxWidth()) {
                 TextField(value = draft, onValueChange = { draft = it },
                     modifier = Modifier.fillMaxWidth(), label = label, singleLine = true)
-                if (parsed == null) Text(if (positiveOnly) "请输入大于 0 的有效数字。" else "请输入有效的有限数字。",
+                if (parsed == null) Text(if (positiveOnly) "Введите корректное число больше 0." else "Введите корректное конечное число.",
                     color = MiuixTheme.colorScheme.error,
                     style = MiuixTheme.textStyles.footnote1,
                     modifier = Modifier.padding(top = 8.dp))
                 Row(Modifier.fillMaxWidth().padding(top = 16.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    TextButton("恢复 $defaultValue", { draft = defaultValue.toString() }, modifier = Modifier.weight(1f))
+                    TextButton("Сбросить ($defaultValue)", { draft = defaultValue.toString() }, modifier = Modifier.weight(1f))
                     Button(onClick = { parsed?.let(onValueChange); editing = false },
                         enabled = parsed != null, modifier = Modifier.weight(1f),
-                        colors = ButtonDefaults.buttonColorsPrimary()) { Text("保存") }
+                        colors = ButtonDefaults.buttonColorsPrimary()) { Text("Сохранить") }
                 }
             }
         }
