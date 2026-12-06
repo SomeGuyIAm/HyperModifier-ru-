@@ -74,7 +74,7 @@ internal fun GestureHandlePresetDialog(
             } catch (error: CancellationException) {
                 throw error
             } catch (_: Exception) {
-                fileError = "无法读取文件，或文件内容过长。"
+                fileError = "Не удалось прочитать файл или его содержимое слишком велико."
             } finally {
                 reading = false
             }
@@ -91,11 +91,11 @@ internal fun GestureHandlePresetDialog(
                         it.write(json)
                     } ?: error("Cannot save file")
                 }
-                feedback = "JSON 文件已保存。"
+                feedback = "Файл JSON сохранён."
             } catch (error: CancellationException) {
                 throw error
             } catch (_: Exception) {
-                fileError = "无法保存 JSON 文件。"
+                fileError = "Не удалось сохранить файл JSON."
             } finally {
                 reading = false
             }
@@ -103,8 +103,8 @@ internal fun GestureHandlePresetDialog(
     }
     DeadlinerMiuixDialog(
         true,
-        if (isImport) "导入 JSON 预设" else "导出 JSON 预设",
-        if (isImport) "替换手势提示线预设及应用设置。" else null,
+        if (isImport) "Импорт пресета JSON" else "Экспорт пресета JSON",
+        if (isImport) "Заменить пресет индикатора жестов и настройки приложений." else null,
         onDismiss,
     ) {
         Column(
@@ -115,17 +115,17 @@ internal fun GestureHandlePresetDialog(
                 value = json,
                 onValueChange = { json = it; fileError = null },
                 modifier = Modifier.fillMaxWidth().height(220.dp),
-                label = if (isImport) "粘贴 JSON" else "JSON",
+                label = if (isImport) "Вставьте JSON" else "JSON",
                 singleLine = false,
                 maxLines = Int.MAX_VALUE,
                 readOnly = reading || !isImport,
             )
             val message = when {
-                reading -> if (isImport) "正在读取…" else "正在保存…"
+                reading -> if (isImport) "Чтение…" else "Сохранение…"
                 fileError != null -> fileError
                 feedback != null -> feedback
-                isImport && json.isNotBlank() && imported == null -> "JSON 格式、预设类型或应用模式无效。"
-                imported != null -> "${gestureHandlePresetLabel(imported.preset)} · ${imported.apps.size} 个应用设置"
+                isImport && json.isNotBlank() && imported == null -> "Неверный формат JSON, тип пресета или режим приложения."
+                imported != null -> "${gestureHandlePresetLabel(imported.preset)} · ${imported.apps.size} настроек приложений"
                 else -> null
             }
             message?.let {
@@ -137,7 +137,7 @@ internal fun GestureHandlePresetDialog(
                 )
             }
             TextButton(
-                if (isImport) "选择 JSON 文件" else "保存 JSON 文件",
+                if (isImport) "Выбрать файл JSON" else "Сохранить файл JSON",
                 {
                     if (isImport) filePicker.launch(arrayOf("application/json", "text/plain", "application/octet-stream"))
                     else fileSaver.launch("gesture-handle-preset.json")
@@ -146,20 +146,20 @@ internal fun GestureHandlePresetDialog(
                 enabled = !reading,
             )
             Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                TextButton("取消", onDismiss, Modifier.weight(1f))
+                TextButton("Отмена", onDismiss, Modifier.weight(1f))
                 Button(
                     onClick = {
                         if (isImport) imported?.let { onImport(it.applyTo(settings)) }
                         else {
                             context.getSystemService(ClipboardManager::class.java)
                                 .setPrimaryClip(ClipData.newPlainText("Gesture handle preset", json))
-                            feedback = "JSON 已复制。"
+                            feedback = "JSON скопирован."
                         }
                     },
                     modifier = Modifier.weight(1f),
                     enabled = !reading && (!isImport || (imported != null && fileError == null)),
                     colors = ButtonDefaults.buttonColorsPrimary(),
-                ) { Text(if (isImport) "导入" else "复制 JSON") }
+                ) { Text(if (isImport) "Импорт" else "Копировать JSON") }
             }
         }
     }
