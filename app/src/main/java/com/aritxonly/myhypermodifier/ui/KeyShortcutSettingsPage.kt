@@ -18,24 +18,24 @@ internal fun KeyShortcutSettingsPage(
 ) = SettingsScrollPage(padding, onScroll) {
     val actions = listOf(KeyShortcutActions.STOCK, KeyShortcutActions.WALLET,
         KeyShortcutActions.MEMORY, KeyShortcutActions.SCREEN, KeyShortcutActions.NONE)
-    val labels = listOf("系统默认", "钱包", "小爱记忆", "小爱识屏", "无")
+    val labels = listOf("По умолчанию", "Кошелёк (Mi Pay)", "Память XiaoAi", "Распознавание экрана XiaoAi", "Нет")
     SettingsSection {
         WindowDropdownPreference(
-            title = "音量+ 与电源键",
-            summary = "同时按下",
+            title = "Громкость + и кнопка питания",
+            summary = "Одновременное нажатие",
             items = labels,
             selectedIndex = actions.indexOf(KeyShortcutActions.normalize(settings.volumeUpPowerAction)),
             onSelectedIndexChange = { update(settings.copy(volumeUpPowerAction = actions[it])) },
         )
         WindowDropdownPreference(
-            title = "双击电源键",
+            title = "Двойное нажатие кнопки питания",
             summary = "",
             items = labels,
             selectedIndex = actions.indexOf(KeyShortcutActions.normalize(settings.doublePowerAction)),
             onSelectedIndexChange = { update(settings.copy(doublePowerAction = actions[it])) },
         )
         Text(
-            "需系统框架与超级小爱作用域，首次启用需重启手机。",
+            "Требуются области «Система Android» (System Framework) и Super XiaoAi в LSPosed; после первого включения перезагрузите телефон.",
             color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
             style = MiuixTheme.textStyles.footnote1,
             modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp),
