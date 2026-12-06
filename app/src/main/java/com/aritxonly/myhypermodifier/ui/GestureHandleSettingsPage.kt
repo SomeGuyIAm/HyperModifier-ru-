@@ -94,7 +94,7 @@ internal fun GestureHandleSettingsPage(
     var presetAction by rememberSaveable { mutableStateOf<GestureHandlePresetAction?>(null) }
     var pendingPreset by rememberSaveable { mutableStateOf<String?>(null) }
     val selectedPreset = ModifierSettingsPresets.selectedGestureHandlePreset(settings)
-    val currentPresetLabel = selectedPreset?.let(::gestureHandlePresetLabel) ?: "自定义"
+   val currentPresetLabel = selectedPreset?.let(::gestureHandlePresetLabel) ?: "Пользовательский"
     LaunchedEffect(context, loadAttempt) {
         loadFailed = false
         loadingApps = true
@@ -133,21 +133,7 @@ internal fun GestureHandleSettingsPage(
             item {
                 SettingsSection {
                     SettingsSwitchItem(
-                        "启用手势提示线修改",
-                        "关闭后由系统控制手势提示线，保留下面的预设和应用规则。",
-                        settings.gestureHandleEnabled,
-                        { update(settings.copy(gestureHandleEnabled = it)) },
-                    )
-                }
-                SettingsSection {
-                    SettingItem(
-                        "选择预设", "",
-                        trailingContent = {
-                            Text(
-                                "当前：$currentPresetLabel",
-                                color = MiuixTheme.colorScheme.onSurfaceVariantActions,
-                            )
-                        },
+                                      },
                         onClick = {
                             focus.clearFocus()
                             keyboard?.hide()
@@ -155,19 +141,19 @@ internal fun GestureHandleSettingsPage(
                             presetAction = GestureHandlePresetAction.Choose
                         },
                     )
-                    SettingsSwitchItem("触摸时显示 3 秒", "", settings.gestureHandleTouchReveal,
+                    SettingsSwitchItem("Показывать 3 сек. при касании", "", settings.gestureHandleTouchReveal,
                         { update(settings.copy(gestureHandleTouchReveal = it)) })
                     SettingsSwitchItem(
-                        "应用退场时跟随",
-                        "需系统框架作用域，首次启用需重启手机。",
+                        "Следовать за анимацией закрытия приложения",
+                        "Требуется область «Система Android» (System Framework) в LSPosed; после первого включения перезагрузите телефон.",
                         settings.gestureHandleAttachToAppTransition,
                         { update(settings.copy(gestureHandleAttachToAppTransition = it)) },
                         enabled = settings.gestureHandleEnabled,
                     )
-                    SettingsSwitchItem("滑动时跟随", "", settings.gestureHandleSwipeMotion,
+                    SettingsSwitchItem("Следовать за свайпом", "", settings.gestureHandleSwipeMotion,
                         { update(settings.copy(gestureHandleSwipeMotion = it)) })
                     SettingsSliderItemWithLabel(
-                        "底部响应距离", settings.gestureHandleTouchAreaDp,
+                        "Высота области касания снизу", settings.gestureHandleTouchAreaDp,
                         0f..GestureHandleTouchArea.MAX_DP,
                         { update(settings.copy(gestureHandleTouchAreaDp = it.roundToInt().toFloat())) },
                         steps = GestureHandleTouchArea.MAX_DP.toInt() - 1,
@@ -182,25 +168,25 @@ internal fun GestureHandleSettingsPage(
                             onSearch = { focus.clearFocus(); keyboard?.hide() },
                             expanded = searchExpanded,
                             onExpandedChange = { searchExpanded = it },
-                            label = "搜索应用名称或包名",
+                            label = "Поиск по названию или имени пакета",
                         )
                     },
                     expanded = searchExpanded,
                     onExpandedChange = { searchExpanded = it },
                     outsideEndAction = {
-                        TextButton("取消", { searchExpanded = false; query = ""; focus.clearFocus(); keyboard?.hide() })
+                        TextButton("Отмена", { searchExpanded = false; query = ""; focus.clearFocus(); keyboard?.hide() })
                     },
                     modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
                 ) {
                     Text(
-                        "${filtered.size} 个匹配应用",
+                        "Найдено приложений: ${filtered.size}",
                         style = MiuixTheme.textStyles.footnote1,
                         color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                         modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp),
                     )
                 }
                 Text(
-                    "应用列表（包含系统应用）",
+                    "Список приложений (включая системные)",
                     style = MiuixTheme.textStyles.footnote1,
                     color = MiuixTheme.colorScheme.primary,
                     modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp),
@@ -210,14 +196,14 @@ internal fun GestureHandleSettingsPage(
                 item {
                     SettingsSection {
                         SettingItem(
-                            if (loadFailed) "应用列表加载失败" else "正在加载应用…",
-                            if (loadFailed) "" else "筛选具有可见 Activity 页面的应用",
+                            if (loadFailed) "Ошибка загрузки списка приложений" else "Загрузка приложений…",
+                            if (loadFailed) "" else "Фильтрация приложений с видимыми окнами Activity",
                             onClick = if (loadFailed) (::refreshApps) else null,
                         )
                     }
                 }
             } else if (filtered.isEmpty()) {
-                item { SettingsSection { SettingItem("没有匹配的应用", "尝试其他名称或包名") } }
+                item { SettingsSection { SettingItem("Подходящих приложений не найдено", "Попробуйте другое название или имя пакета") } }
             }
             if (filtered.isNotEmpty()) item {
                 SettingsSection {
@@ -265,7 +251,7 @@ internal fun GestureHandleSettingsPage(
                                         )
                                         modes.forEachIndexed { index, mode ->
                                             DropdownImpl(
-                                                text = if (mode == null) "恢复预设" else gestureHandleModeLabel(mode),
+                                                text = if (mode == null) "Сбросить по пресету" else gestureHandleModeLabel(mode),
                                                 optionSize = modes.size,
                                                 isSelected = mode != null && mode == (effective ?: GestureHandleRules.SYSTEM),
                                                 index = index,
@@ -287,7 +273,7 @@ internal fun GestureHandleSettingsPage(
         }
     }
     if (presetAction == GestureHandlePresetAction.Choose) {
-        DeadlinerMiuixDialog(true, "选择预设", null, { presetAction = null }) {
+        DeadlinerMiuixDialog(true, "Выбрать пресет", null, { presetAction = null }) {
             Column(
                 Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -302,19 +288,19 @@ internal fun GestureHandleSettingsPage(
                         pendingPreset == preset, { pendingPreset = if (pendingPreset == preset) null else preset })
                 }
                 Button(onClick = { presetAction = GestureHandlePresetAction.Import }, modifier = Modifier.fillMaxWidth()) {
-                    Text("导入 JSON")
+                    Text("Импорт JSON")
                 }
                 Button(onClick = { presetAction = GestureHandlePresetAction.Export }, modifier = Modifier.fillMaxWidth()) {
-                    Text("导出 JSON")
+                    Text("Экспорт JSON")
                 }
                 Row(Modifier.fillMaxWidth().padding(top = 8.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    TextButton("取消", { presetAction = null }, modifier = Modifier.weight(1f))
+                    TextButton("Отмена", { presetAction = null }, modifier = Modifier.weight(1f))
                     Button(onClick = {
                         pendingPreset?.let { update(ModifierSettingsPresets.gestureHandlePreset(settings, it)) }
                         presetAction = null
                     }, modifier = Modifier.weight(1f), enabled = pendingPreset != null,
-                        colors = ButtonDefaults.buttonColorsPrimary()) { Text("确认") }
+                        colors = ButtonDefaults.buttonColorsPrimary()) { Text("Подтвердить") }
                 }
             }
         }
@@ -337,19 +323,19 @@ private fun effectiveMode(settings: ModifierSettings, app: GestureHandleApp?, sc
 }
 
 internal fun gestureHandlePresetLabel(preset: String) = when (preset) {
-    GestureHandlePresets.MODULE -> "模块预设"
-    GestureHandlePresets.IMMERSIVE -> "全自动隐藏"
-    GestureHandlePresets.HIDE -> "全隐藏"
-    GestureHandlePresets.SHOW -> "全显示"
-    GestureHandlePresets.STOCK -> "跟随系统"
-    else -> "模块预设"
+    GestureHandlePresets.MODULE -> "Пресет модуля"
+    GestureHandlePresets.IMMERSIVE -> "Автоскрытие для всех"
+    GestureHandlePresets.HIDE -> "Скрыть для всех"
+    GestureHandlePresets.SHOW -> "Показать для всех"
+    GestureHandlePresets.STOCK -> "Как в системе"
+    else -> "Пресет модуля"
 }
 
 private fun gestureHandleModeLabel(mode: String?) = when (mode) {
-    GestureHandleRules.SHOW -> "显示"
-    GestureHandleRules.HIDE -> "隐藏"
-    GestureHandleRules.IMMERSIVE -> "自动隐藏"
-    else -> "跟随系统"
+    GestureHandleRules.SHOW -> "Показывать"
+    GestureHandleRules.HIDE -> "Скрывать"
+    GestureHandleRules.IMMERSIVE -> "Автоскрытие"
+    else -> "Как в системе"
 }
 
 /** Include system apps and internal pages, but exclude service-only and no-display packages. */
