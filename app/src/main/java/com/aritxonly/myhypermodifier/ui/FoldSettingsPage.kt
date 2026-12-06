@@ -18,53 +18,53 @@ internal fun FoldSettingsPage(
     // -1 = no request, 0 = clear override. Survives the configuration change caused by wm itself.
     var pending by rememberSaveable { mutableIntStateOf(-1) }
     var retry by rememberSaveable { mutableIntStateOf(0) }
-    var message by rememberSaveable { mutableStateOf("需要 Root。若待机屏不可写，请保持此页打开并切换内外屏。") }
+    var message by rememberSaveable { mutableStateOf("Требуется Root. Если внешний экран недоступен для записи, оставьте эту страницу открытой и переключитесь между экранами.") }
     val config = LocalConfiguration.current
     LaunchedEffect(pending, retry, config.screenWidthDp, config.screenHeightDp) {
         if (pending < 0) return@LaunchedEffect
-        message = "正在核对内外屏…"
+        message = "Проверка внутреннего и внешнего экранов…"
         val result = withContext(Dispatchers.IO) { FoldDensity.apply(pending) }
         message = result.first
         if (!result.second) pending = -1
     }
     if (android.os.Build.DEVICE == "lhasa") {
-        SettingsSection(topLabel = "全面屏手势") {
+        SettingsSection(topLabel = "Полноэкранные жесты") {
             SettingsSwitchItem(
-                "内屏隐藏手势条与底部占位",
-                "展开时使用系统隐藏手势提示线的行为，折叠后恢复系统设置。首次使用需重启系统界面。",
+                "Скрывать полосу жестов и отступ снизу на внутреннем экране",
+                "В разложенном состоянии скрывает индикатор жестов средствами системы, а при складывании возвращает системные настройки. При первом включении перезапустите SystemUI.",
                 settings.foldInnerHideGestureBar,
                 { update(settings.copy(foldInnerHideGestureBar = it)) },
                 enabled = settings.moduleHooksEnabled && !settings.systemUiCompatibilityMode,
             )
         }
     }
-    SettingsSection(topLabel = "外屏应用适配 · 实验功能") {
+    SettingsSection(topLabel = "Адаптация приложений для внешнего экрана · Экспериментально") {
         SettingsSwitchItem(
-            "启用外屏适配",
-            "折叠外屏使用竖屏 9:16 应用区，侧栏显示时间、电量、网络和最近应用。首次启用或重新启用被跳过的 Hook 后需重启手机。",
+            "Включить адаптацию внешнего экрана",
+            "На внешнем экране приложения открываются в области 9:16, а на боковой панели отображаются время, заряд, сеть и недавние приложения. После первого включения или перезапуска пропущенных Hook требуется перезагрузка телефона.",
             settings.coverAdaptationEnabled,
             { update(settings.copy(coverAdaptationEnabled = it)) },
             enabled = settings.moduleHooksEnabled && !settings.systemUiCompatibilityMode,
         )
         SettingItem(
-            "使用方法",
-            "启用 Android 系统和系统界面作用域并重启后，在普通应用中点击“外屏适配”快捷磁贴，或将桌面长按快捷方式绑定到手势。侧栏底部可换边、退出。展开内屏后恢复。部分旧版应用暂不支持。",
+            "Как использовать",
+            "Включите в LSPosed области «Система Android» и «Системный интерфейс» и перезагрузите устройство. Затем в обычном приложении нажмите плитку «Адаптация внешнего экрана» в шторке или привяжите ярлык рабочего стола к жесту. Внизу боковой панели можно сменить сторону или выйти. При раскрытии внутреннего экрана интерфейс восстановится. Некоторые старые приложения пока не поддерживаются.",
         )
     }
     SettingsSection(topLabel = "Google Authenticator") {
         SettingsSwitchItem(
-            "验证码多列布局",
-            "适配 7.2（7002015）。宽窗口自动使用双列或三列，窄窗口恢复单列。请在 LSPosed 勾选 Google Authenticator 作用域并重启该应用；之后开关实时生效。",
+            "Многоколоночная сетка кодов",
+            "Адаптировано для версии 7.2 (7002015). В широком окне автоматически включаются 2 или 3 колонки, в узком — 1 колонка. Выберите Google Authenticator в LSPosed и перезапустите приложение; далее переключатель работает мгновенно.",
             settings.authenticatorGridEnabled,
             { update(settings.copy(authenticatorGridEnabled = it)) },
             enabled = settings.moduleHooksEnabled,
         )
     }
-    SettingsSection(topLabel = "修改 wm density") {
-        SettingsSliderItemWithLabel("目标密度", dpi.toFloat(), 320f..520f,
+    SettingsSection(topLabel = "Изменение wm density") {
+        SettingsSliderItemWithLabel("Целевая плотность", dpi.toFloat(), 320f..520f,
             { dpi = it.roundToInt() }, steps = 39, valueText = { "${it.roundToInt()} dpi" })
-        SettingItem("同步内外屏", message, onClick = { pending = dpi; retry++ })
-        SettingItem("恢复双屏默认密度", "清除两块内置屏的密度覆盖值", onClick = { pending = 0; retry++ })
+        SettingItem("Синхронизировать оба экрана", message, onClick = { pending = dpi; retry++ })
+        SettingItem("Сбросить плотность обоих экранов", "Удалить пользовательские значения плотности для двух встроенных экранов", onClick = { pending = 0; retry++ })
     }
 
 }
@@ -96,17 +96,17 @@ internal object FoldDensity {
         return try {
             val process = ProcessBuilder("su", "-c", script).redirectErrorStream(true).start()
             try {
-                if (!process.waitFor(25, TimeUnit.SECONDS)) return "Root 操作超时，请重试。" to false
+                if (!process.waitFor(25, TimeUnit.SECONDS)) return "Превышено время ожидания Root-операции, повторите попытку." to false
                 val lines = process.inputStream.bufferedReader().use { it.readLines() }
                 when {
-                    process.exitValue() != 0 -> "未取得 Root 或命令失败。" to false
-                    "unsupported" in lines -> "未识别到两块内置屏幕。" to false
+                    process.exitValue() != 0 -> "Не получен Root-доступ или ошибка выполнения команды." to false
+                    "unsupported" in lines -> "Не удалось определить два встроенных экрана." to false
                     lines.count { it == "ok" } == 2 ->
-                        (if (dpi == 0) "已核实两块屏均已恢复默认。" else "已核实内外屏均为 $dpi dpi。") to false
-                    "pending" in lines -> "已核实 ${lines.count { it == "ok" }}/2 块屏。切换内外屏后会继续，也可点此重试。" to true
-                    else -> "无法核实显示配置，请重试。" to false
+                        (if (dpi == 0) "Подтверждён сброс обоих экранов по умолчанию." else "Подтверждено: для обоих экранов установлено $dpi dpi.") to false
+                    "pending" in lines -> "Подтверждено ${lines.count { it == "ok" }}/2 экранов. Проверка продолжится после переключения экрана, либо нажмите здесь для повтора." to true
+                    else -> "Не удалось проверить конфигурацию дисплеев, повторите попытку." to false
                 }
             } finally { process.destroy() }
-        } catch (_: Exception) { "无法执行 Root 命令，请检查授权。" to false }
+        } catch (_: Exception) { "Не удалось выполнить Root-команду, проверьте права доступа." to false }
     }
 }
