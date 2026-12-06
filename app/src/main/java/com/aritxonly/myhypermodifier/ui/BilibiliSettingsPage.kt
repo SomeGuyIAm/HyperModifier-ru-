@@ -15,53 +15,53 @@ internal fun BilibiliSettingsPage(
         settings.bilibiliHomeTabVisible, settings.bilibiliDynamicTabVisible,
         settings.bilibiliMallTabVisible, settings.bilibiliMineTabVisible, settings.bilibiliFollowTabVisible,
     ).count { it }
-    SettingsSection(topLabel = "哔哩哔哩") {
+    SettingsSection(topLabel = "Bilibili") {
         SettingsSwitchItem(
-            "柔光玻璃悬浮底栏", "系统风格图标与独立发布按钮",
+            "Плавающая панель с матовым стеклом", "Иконки в системном стиле и отдельная кнопка публикации",
             enabled, { update(settings.copy(bilibiliFloatingNavigationEnabled = it)) },
         )
         SettingsSwitchItem(
-            "显示底栏角标", "",
+            "Показывать значки уведомлений на нижней панели", "",
             settings.bilibiliNavigationBadgesEnabled,
             { update(settings.copy(bilibiliNavigationBadgesEnabled = it)) },
             enabled = enabled,
         )
     }
-    SettingsSection(topLabel = "底栏功能区") {
-        SettingItem("入口显隐", "至少保留一个导航入口；修改后重启哔哩哔哩生效。")
+    SettingsSection(topLabel = "Разделы нижней панели") {
+        SettingItem("Отображение вкладок", "Оставьте хотя бы одну вкладку; перезапустите Bilibili после изменения.")
         SettingsSwitchItem(
-            "首页", "", settings.bilibiliHomeTabVisible,
+            "Главная", "", settings.bilibiliHomeTabVisible,
             { update(settings.copy(bilibiliHomeTabVisible = it)) },
             enabled = enabled && (!settings.bilibiliHomeTabVisible || visibleCount > 1),
         )
         SettingsSwitchItem(
-            "动态", "", settings.bilibiliDynamicTabVisible,
+            "Лента", "", settings.bilibiliDynamicTabVisible,
             { update(settings.copy(bilibiliDynamicTabVisible = it)) },
             enabled = enabled && (!settings.bilibiliDynamicTabVisible || visibleCount > 1),
         )
         SettingsSwitchItem(
-            "关注", "底栏显示为动态", settings.bilibiliFollowTabVisible,
+            "Подписки", "Отображается как «Лента» на нижней панели", settings.bilibiliFollowTabVisible,
             { update(settings.copy(bilibiliFollowTabVisible = it)) },
             enabled = enabled && (!settings.bilibiliFollowTabVisible || visibleCount > 1),
         )
         SettingsSwitchItem(
-            "会员购", "", settings.bilibiliMallTabVisible,
+            "Магазин", "", settings.bilibiliMallTabVisible,
             { update(settings.copy(bilibiliMallTabVisible = it)) },
             enabled = enabled && (!settings.bilibiliMallTabVisible || visibleCount > 1),
         )
         SettingsSwitchItem(
-            "我的", "", settings.bilibiliMineTabVisible,
+            "Профиль", "", settings.bilibiliMineTabVisible,
             { update(settings.copy(bilibiliMineTabVisible = it)) },
             enabled = enabled && (!settings.bilibiliMineTabVisible || visibleCount > 1),
         )
         SettingsSwitchItem(
-            "发布按钮", "独立的 + 按钮，打开官方发布面板",
+            "Кнопка публикации", "Отдельная кнопка «+», открывающая стандартное меню публикации",
             settings.bilibiliPublishButtonVisible,
             { update(settings.copy(bilibiliPublishButtonVisible = it)) },
             enabled = enabled,
         )
     }
-    SettingsSection(topLabel = "兼容性") {
-        SettingItem("当前适配版本", "9.13.0 · 官方版")
+    SettingsSection(topLabel = "Совместимость") {
+        SettingItem("Поддерживаемая версия", "9.13.0 · Официальная версия")
     }
 }
