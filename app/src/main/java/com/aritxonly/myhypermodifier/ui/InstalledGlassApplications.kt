@@ -8,29 +8,29 @@ import kotlinx.coroutines.*
 
 private data class GlassApplication(val category: String, val name: String, val packageName: String, val destination: SettingsDestination)
 private val glassApplications = listOf(
-    GlassApplication("健康与生活", "小米运动健康", ModuleScopePackage.XIAOMI_HEALTH, SettingsDestination.XiaomiHealth),
-    GlassApplication("健康与生活", "米家", ModuleScopePackage.MI_HOME, SettingsDestination.MiHome),
-    GlassApplication("健康与生活", "高德地图", ModuleScopePackage.AMAP, SettingsDestination.Amap),
-    GlassApplication("健康与生活", "蔚来汽车", ModuleScopePackage.NIO, SettingsDestination.Nio),
-    GlassApplication("健康与生活", "支付宝", ModuleScopePackage.ALIPAY, SettingsDestination.Alipay),
-    GlassApplication("音乐与视频", "小米音乐", ModuleScopePackage.MI_MUSIC, SettingsDestination.Music),
-    GlassApplication("音乐与视频", "Spotify", ModuleScopePackage.SPOTIFY, SettingsDestination.Spotify),
-    GlassApplication("音乐与视频", "哔哩哔哩", ModuleScopePackage.BILIBILI, SettingsDestination.Bilibili),
-    GlassApplication("音乐与视频", "QQ 音乐", ModuleScopePackage.QQ_MUSIC, SettingsDestination.QQMusic),
-    GlassApplication("音乐与视频", "抖音", ModuleScopePackage.DOUYIN, SettingsDestination.Douyin),
-    GlassApplication("音乐与视频", "抖音极速版", ModuleScopePackage.DOUYIN_LITE, SettingsDestination.DouyinLite),
-    GlassApplication("音乐与视频", "快手", ModuleScopePackage.KUAISHOU, SettingsDestination.Kuaishou),
-    GlassApplication("音乐与视频", "快手极速版", ModuleScopePackage.KUAISHOU_LITE, SettingsDestination.KuaishouLite),
-    GlassApplication("社交与社区", "微信", ModuleScopePackage.WECHAT, SettingsDestination.Wechat),
-    GlassApplication("社交与社区", "QQ", ModuleScopePackage.QQ, SettingsDestination.QQ),
-    GlassApplication("社交与社区", "小米社区", ModuleScopePackage.XIAOMI_COMMUNITY, SettingsDestination.XiaomiCommunity),
-    GlassApplication("购物与服务", "拼多多", ModuleScopePackage.PINDUODUO, SettingsDestination.Pinduoduo),
-    GlassApplication("购物与服务", "淘宝", ModuleScopePackage.TAOBAO, SettingsDestination.Taobao),
-    GlassApplication("购物与服务", "京东", ModuleScopePackage.JINGDONG, SettingsDestination.Jingdong),
-    GlassApplication("购物与服务", "闲鱼", ModuleScopePackage.XIANYU, SettingsDestination.Xianyu),
-    GlassApplication("购物与服务", "抖音商城", ModuleScopePackage.DOUYIN_MALL, SettingsDestination.DouyinMall),
-    GlassApplication("购物与服务", "菜鸟", ModuleScopePackage.CAINIAO, SettingsDestination.Cainiao),
-    GlassApplication("系统应用", "应用商店", ModuleScopePackage.MARKET, SettingsDestination.Market),
+    GlassApplication("Здоровье и образ жизни", "Mi Fitness (Xiaomi Health)", ModuleScopePackage.XIAOMI_HEALTH, SettingsDestination.XiaomiHealth),
+    GlassApplication("Здоровье и образ жизни", "Mi Home", ModuleScopePackage.MI_HOME, SettingsDestination.MiHome),
+    GlassApplication("Здоровье и образ жизни", "Amap (Карты Gaode)", ModuleScopePackage.AMAP, SettingsDestination.Amap),
+    GlassApplication("Здоровье и образ жизни", "NIO", ModuleScopePackage.NIO, SettingsDestination.Nio),
+    GlassApplication("Здоровье и образ жизни", "Alipay", ModuleScopePackage.ALIPAY, SettingsDestination.Alipay),
+    GlassApplication("Музыка и видео", "Mi Music", ModuleScopePackage.MI_MUSIC, SettingsDestination.Music),
+    GlassApplication("Музыка и видео", "Spotify", ModuleScopePackage.SPOTIFY, SettingsDestination.Spotify),
+    GlassApplication("Музыка и видео", "Bilibili", ModuleScopePackage.BILIBILI, SettingsDestination.Bilibili),
+    GlassApplication("Музыка и видео", "QQ Music", ModuleScopePackage.QQ_MUSIC, SettingsDestination.QQMusic),
+    GlassApplication("Музыка и видео", "Douyin", ModuleScopePackage.DOUYIN, SettingsDestination.Douyin),
+    GlassApplication("Музыка и видео", "Douyin Lite", ModuleScopePackage.DOUYIN_LITE, SettingsDestination.DouyinLite),
+    GlassApplication("Музыка и видео", "Kuaishou", ModuleScopePackage.KUAISHOU, SettingsDestination.Kuaishou),
+    GlassApplication("Музыка и видео", "Kuaishou Lite", ModuleScopePackage.KUAISHOU_LITE, SettingsDestination.KuaishouLite),
+    GlassApplication("Соцсети и общение", "WeChat", ModuleScopePackage.WECHAT, SettingsDestination.Wechat),
+    GlassApplication("Соцсети и общение", "QQ", ModuleScopePackage.QQ, SettingsDestination.QQ),
+    GlassApplication("Соцсети и общение", "Xiaomi Community", ModuleScopePackage.XIAOMI_COMMUNITY, SettingsDestination.XiaomiCommunity),
+    GlassApplication("Покупки и сервисы", "Pinduoduo", ModuleScopePackage.PINDUODUO, SettingsDestination.Pinduoduo),
+    GlassApplication("Покупки и сервисы", "Taobao", ModuleScopePackage.TAOBAO, SettingsDestination.Taobao),
+    GlassApplication("Покупки и сервисы", "JD.com", ModuleScopePackage.JINGDONG, SettingsDestination.Jingdong),
+    GlassApplication("Покупки и сервисы", "Xianyu", ModuleScopePackage.XIANYU, SettingsDestination.Xianyu),
+    GlassApplication("Покупки и сервисы", "Douyin Mall", ModuleScopePackage.DOUYIN_MALL, SettingsDestination.DouyinMall),
+    GlassApplication("Покупки и сервисы", "Cainiao", ModuleScopePackage.CAINIAO, SettingsDestination.Cainiao),
+    GlassApplication("Системные приложения", "GetApps (Магазин приложений)", ModuleScopePackage.MARKET, SettingsDestination.Market),
 )
 
 /** Query only supported packages on IO, then refresh on package changes; never during composition. */
@@ -78,17 +78,14 @@ internal fun InstalledGlassApplications(onNavigate: (SettingsDestination) -> Uni
         glassApplications.filter { installed?.contains(it.packageName) == true }.groupBy { it.category }
     }
     if (installed == null || groups.isEmpty()) SettingsSection {
-        SettingItem(if (installed == null) "正在读取已安装应用…" else "尚未安装受支持的应用", "")
-    }
-    groups.forEach { (category, apps) ->
-        SettingsSection(topLabel = category) {
+        on(topLabel = category) {
             apps.forEach { app ->
                 NavigationSettingItem(app.name, "", onClick = { onNavigate(app.destination) },
                     leadingContent = { HomeAppIcon(app.packageName) })
             }
         }
     }
-    SettingsSection(topLabel = "更多有完整柔光玻璃的 APP") {
+    SettingsSection(topLabel = "Другие приложения с полноценным эффектом матового стекла") {
         NavigationSettingItem("F1Info", "", onClick = { context.openWebPage("https://github.com/AritxOnly/F1Info") })
         NavigationSettingItem("HyperPiliPlus", "", onClick = { context.openWebPage("https://github.com/AritxOnly/Hyper-PiliPlus") })
     }
