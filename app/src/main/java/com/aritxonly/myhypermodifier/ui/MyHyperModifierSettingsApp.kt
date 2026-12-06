@@ -117,58 +117,58 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 
 internal enum class SettingsDestination(val key: String, val label: String) {
-    Home("home", "主页"),
-    Donation("donation", "捐赠"),
-    Compatibility("compatibility", "兼容与恢复"),
-    NotificationsControlCenter("notifications-control-center", "通知/控制中心"),
-    GlobalMaterialBlur("global-material-blur", "全局玻璃材质与模糊"),
-    UnifiedGlass("unified-glass", "统一玻璃材质"),
-    HeadsUpNotifications("heads-up-notifications", "悬浮通知"),
-    HeadsUpGlass("heads-up-glass", "悬浮通知柔光玻璃"),
-    HeadsUpGlassAdvanced("heads-up-glass-advanced", "高级参数调整"),
-    ShadeCardGlass("shade-card-glass", "通知/控制中心卡片柔光玻璃"),
-    ShadeCardGlassAdvanced("shade-card-glass-advanced", "高级参数调整"),
-    NavigationGlass("navigation-glass", "底栏柔光玻璃参数调节"),
-    Ecommerce("ecommerce-navigation", "电商应用"),
-    XiaomiHealth("xiaomi-health", "小米运动健康"),
-    Music("mi-music", "小米音乐手机版"),
-    Market("market", "应用商店"),
-    MiHome("mi-home", "米家"),
-    Amap("amap", "高德地图"),
-    Nio("nio", "蔚来汽车"),
-    Alipay("alipay", "支付宝"),
-    Douyin("douyin", "抖音"),
-    Kuaishou("kuaishou", "快手"),
-    Social("social", "微信 / QQ"),
-    QQMusic("qq-music", "QQ音乐"),
-    XiaomiCommunity("xiaomi-community", "小米社区"),
-    Bilibili("bilibili", "哔哩哔哩"),
-    DouyinLite("douyin-lite", "抖音极速版"),
-    KuaishouLite("kuaishou-lite", "快手极速版"),
-    Wechat("app-wechat", "微信"),
+    Home("home", "Главная"),
+    Donation("donation", "Поддержать автора"),
+    Compatibility("compatibility", "Совместимость и восстановление"),
+    NotificationsControlCenter("notifications-control-center", "Центр уведомлений и управления"),
+    GlobalMaterialBlur("global-material-blur", "Глобальное стекло и размытие"),
+    UnifiedGlass("unified-glass", "Единый стеклянный материал"),
+    HeadsUpNotifications("heads-up-notifications", "Всплывающие уведомления"),
+    HeadsUpGlass("heads-up-glass", "Матовое стекло всплывающих уведомлений"),
+    HeadsUpGlassAdvanced("heads-up-glass-advanced", "Расширенная настройка параметров"),
+    ShadeCardGlass("shade-card-glass", "Матовое стекло карточек шторки"),
+    ShadeCardGlassAdvanced("shade-card-glass-advanced", "Расширенная настройка параметров"),
+    NavigationGlass("navigation-glass", "Параметры матового стекла нижней панели"),
+    Ecommerce("ecommerce-navigation", "Магазины и маркетплейсы"),
+    XiaomiHealth("xiaomi-health", "Mi Fitness (Xiaomi Health)"),
+    Music("mi-music", "Mi Music (телефонная версия)"),
+    Market("market", "GetApps (Магазин приложений)"),
+    MiHome("mi-home", "Mi Home"),
+    Amap("amap", "Amap (Карты Gaode)"),
+    Nio("nio", "NIO"),
+    Alipay("alipay", "Alipay"),
+    Douyin("douyin", "Douyin"),
+    Kuaishou("kuaishou", "Kuaishou"),
+    Social("social", "WeChat / QQ"),
+    QQMusic("qq-music", "QQ Music"),
+    XiaomiCommunity("xiaomi-community", "Xiaomi Community"),
+    Bilibili("bilibili", "Bilibili"),
+    DouyinLite("douyin-lite", "Douyin Lite"),
+    KuaishouLite("kuaishou-lite", "Kuaishou Lite"),
+    Wechat("app-wechat", "WeChat"),
     QQ("app-qq", "QQ"),
-    Pinduoduo("app-pinduoduo", "拼多多"),
-    Taobao("app-taobao", "淘宝"),
-    Jingdong("app-jingdong", "京东"),
-    Xianyu("app-xianyu", "闲鱼"),
-    DouyinMall("app-douyin_mall", "抖音商城"),
-    Cainiao("app-cainiao", "菜鸟"),
+    Pinduoduo("app-pinduoduo", "Pinduoduo"),
+    Taobao("app-taobao", "Taobao"),
+    Jingdong("app-jingdong", "JD.com"),
+    Xianyu("app-xianyu", "Xianyu"),
+    DouyinMall("app-douyin_mall", "Douyin Mall"),
+    Cainiao("app-cainiao", "Cainiao"),
     Spotify("spotify", "Spotify"),
-    Media("media", "超级岛与媒体组件"),
-    MediaConstraintSet("media-constraint-set", "高级布局编辑"),
-    Lockscreen("lockscreen", "锁屏"),
-    HyperMusicCover("hyper-music-cover", "HyperMusicCover 扩展"),
-    Foldables("foldables", "折叠屏专区"),
-    Desktop("desktop", "系统桌面"),
-    WidgetGlassApps("widget-glass-apps", "小组件材质"),
-    StatusBar("status-bar", "状态栏"),
-    AboutPhone("about-phone", "系统设置"),
-    PhoneImage("phone-image", "手机型号图片"),
-    HomeEntries("home-entries", "设置主页入口"),
-    KeyShortcuts("key-shortcuts", "快捷键"),
-    Volume("volume", "音量面板"),
-    GestureHandle("gesture-handle", "手势提示线"),
-    About("about", "关于"),
+    Media("media", "Super Island и медиа-виджеты"),
+    MediaConstraintSet("media-constraint-set", "Расширенный редактор макета"),
+    Lockscreen("lockscreen", "Экран блокировки"),
+    HyperMusicCover("hyper-music-cover", "Расширение HyperMusicCover"),
+    Foldables("foldables", "Складные устройства"),
+    Desktop("desktop", "Рабочий стол"),
+    WidgetGlassApps("widget-glass-apps", "Материал виджетов"),
+    StatusBar("status-bar", "Строка состояния"),
+    AboutPhone("about-phone", "Системные настройки"),
+    PhoneImage("phone-image", "Изображение модели смартфона"),
+    HomeEntries("home-entries", "Пункты главного меню настроек"),
+    KeyShortcuts("key-shortcuts", "Комбинации клавиш"),
+    Volume("volume", "Панель громкости"),
+    GestureHandle("gesture-handle", "Индикатор жестов"),
+    About("about", "О модуле"),
     ;
 
     val isTopLevel: Boolean get() = this == Home || this == About
@@ -406,8 +406,8 @@ fun MyHyperModifierSettingsApp() {
                         {
                             Column(Modifier.fillMaxWidth()) {
                                 TopAppBar(
-                                    title = "主页",
-                                    largeTitle = "主页",
+                                    title = "Главная",
+                                    largeTitle = "Главная",
                                     color = Color.Transparent,
                                     scrollBehavior = scrollBehavior,
                                     actions = {
@@ -418,7 +418,7 @@ fun MyHyperModifierSettingsApp() {
                                     },
                                 )
                                 if (!wideHome) TabRow(
-                                    tabs = listOf("柔光玻璃", "系统界面"),
+                                    tabs = listOf("Матовое стекло", "Системный интерфейс"),
                                     selectedTabIndex = homeSection,
                                     onTabSelected = { selected ->
                                         homeSection = selected
@@ -433,7 +433,7 @@ fun MyHyperModifierSettingsApp() {
                         }
                     }
                     SettingsDestination.About -> { {
-                        if (wideHome) TopAppBar(title = "关于", color = Color.Transparent, actions = {
+                        if (wideHome) TopAppBar(title = "О модуле", color = Color.Transparent, actions = {
                             RestartScopeTopBarButton {
                                 restartState = ScopeRestartState.Ready
                                 showRestartDialog = true
@@ -479,7 +479,7 @@ fun MyHyperModifierSettingsApp() {
                             context.openWebPage(url)
                         })
                     }
-                    DeadlinerMiuixDialog(showRestartDialog, "重新启动", restartSummary(restartState), {
+                    DeadlinerMiuixDialog(showRestartDialog, "Перезапуск", restartSummary(restartState), {
                         if (restartState != ScopeRestartState.Restarting) showRestartDialog = false
                     }) {
                         RestartScopeDialogContent(
@@ -715,7 +715,7 @@ internal fun MyHyperModifierDetailSettingsApp(
                         )
                         if (isGlassAdvanced && glassScope == GlassParameterScope.HeadsUp) {
                             TabRow(
-                                tabs = listOf("亮色", "暗色"),
+                                tabs = listOf("Светлая", "Тёмная"),
                                 selectedTabIndex = glassEffectTab,
                                 onTabSelected = { glassEffectTab = it },
                                 modifier = Modifier.padding(horizontal = 16.dp).padding(bottom = 8.dp),
@@ -725,7 +725,7 @@ internal fun MyHyperModifierDetailSettingsApp(
                 },
                 bottomBar = {},
                 overlay = {
-                    DeadlinerMiuixDialog(showRestartDialog, "重新启动", restartSummary(restartState), {
+                    DeadlinerMiuixDialog(showRestartDialog, "Перезапуск", restartSummary(restartState), {
                         if (restartState != ScopeRestartState.Restarting) showRestartDialog = false
                     }) {
                         RestartScopeDialogContent(
@@ -943,7 +943,7 @@ internal fun MyHyperModifierDetailSettingsApp(
 
 @Composable private fun floatingItems(): List<MiuixFloatingTabItem> {
     val home = rememberVectorPainter(MiuixIcons.Settings); val about = rememberVectorPainter(MiuixIcons.Contacts)
-    return listOf(MiuixFloatingTabItem("home", "主页", home, home), MiuixFloatingTabItem("about", "关于", about, about))
+    return listOf(MiuixFloatingTabItem("home", "Главная", home, home), MiuixFloatingTabItem("about", "О модуле", about, about))
 }
 
 @Composable
@@ -973,7 +973,7 @@ internal fun NavigationSettingItem(
 private fun RestartScopeTopBarButton(onClick: () -> Unit) = AdvancedTopBarIconButton(onClick = onClick) {
     Icon(
         painter = rememberVectorPainter(MiuixIcons.Refresh),
-        contentDescription = "重新启动以应用修改",
+        contentDescription = "Перезапустить для применения изменений",
         tint = MiuixTheme.colorScheme.onSurface,
         modifier = Modifier.size(22.dp),
     )
@@ -983,7 +983,7 @@ private fun RestartScopeTopBarButton(onClick: () -> Unit) = AdvancedTopBarIconBu
 private fun BackIconButton(onClick: () -> Unit) = AdvancedTopBarIconButton(onClick = onClick) {
     Icon(
         painter = rememberVectorPainter(MiuixIcons.ChevronBackward),
-        contentDescription = "返回主页",
+        contentDescription = "Вернуться на главную",
         tint = MiuixTheme.colorScheme.onSurface,
         modifier = Modifier.size(22.dp),
     )
@@ -1027,7 +1027,7 @@ private fun RestartScopeGlassButton(onClick: () -> Unit) {
         ) {
             Icon(
                 painter = rememberVectorPainter(MiuixIcons.Refresh),
-                contentDescription = "重新启动以应用修改",
+                contentDescription = "Перезапустить для применения изменений",
                 tint = MiuixTheme.colorScheme.onSurface,
                 modifier = Modifier.size(androidx.compose.ui.unit.lerp(24.dp, 20.dp, LocalDockScrollFraction.current)),
             )
@@ -1047,7 +1047,7 @@ private fun scopeStatuses(
     framework: ModuleFrameworkState.Snapshot,
 ): List<ScopeStatus> = listOf(
     ScopeStatus(
-        appName = "系统框架",
+        appName = "Система Android",
         packageName = ModuleScopePackage.SYSTEM_FRAMEWORK,
         hasModification = settings.systemBarCompatibilityScrimDisabled ||
             (settings.gestureHandleEnabled && settings.gestureHandleAttachToAppTransition) ||
