@@ -19,31 +19,31 @@ internal fun GlobalMaterialBlurSettingsPage(
 ) = SettingsScrollPage(padding, onScroll) {
     SettingsSection {
         NavigationSettingItem(
-            title = "统一玻璃材质",
+            title = "Единый стеклянный материал",
             summary = when {
-                settings.disableShadeGlassHooks -> "玻璃材质修改已停用"
-                settings.unifiedGlassEnabled -> "已启用"
+                settings.disableShadeGlassHooks -> "Модификация стеклянного материала отключена"
+                settings.unifiedGlassEnabled -> "Включено"
                 else -> ""
             },
             onClick = onOpenUnifiedGlass,
         )
     }
-    SettingsSection(topLabel = "Glass 模糊") {
+    SettingsSection(topLabel = "Размытие Glass") {
         SettingsSwitchItem(
-            "自定义 Glass 模糊半径",
+            "Свой радиус размытия Glass",
             "",
             settings.globalGlassBlurEnabled,
             { update(settings.copy(globalGlassBlurEnabled = it)) },
             enabled = !settings.disableShadeGlassHooks,
         )
         if (settings.disableShadeGlassHooks) Text(
-            "玻璃材质修改已停用，可在通知/控制中心开启。",
+            "Модификация стеклянного материала отключена; её можно включить в разделе Уведомления / Центр управления.",
             color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
             style = MiuixTheme.textStyles.footnote1,
             modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp),
         )
         SettingsSliderItemWithLabel(
-            label = "Glass 模糊半径",
+            label = "Радиус размытия Glass",
             value = settings.shadeCardGlassBlurRadius,
             valueRange = 0f..ShadeCardGlassPolicy.MAX_GLASS_BLUR_RADIUS.toFloat(),
             onValueChange = { update(settings.copy(shadeCardGlassBlurRadius = it)) },
@@ -52,15 +52,15 @@ internal fun GlobalMaterialBlurSettingsPage(
             valueText = { "${it.toInt()} px" },
         )
         Text(
-            "作用域内生效；0 px 关闭模糊。",
+            "Действует в пределах выбранной области применения (Scope); 0 px отключает размытие.",
             color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
             style = MiuixTheme.textStyles.footnote1,
             modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp),
         )
     }
-    SettingsSection(topLabel = "背景材质") {
+    SettingsSection(topLabel = "Материал фона") {
         SettingsSliderItemWithLabel(
-            label = "全局背景模糊",
+            label = "Глобальное размытие фона",
             value = settings.globalBackgroundBlurPercent,
             valueRange = 0f..200f,
             onValueChange = { update(settings.copy(globalBackgroundBlurPercent = it)) },
@@ -68,25 +68,25 @@ internal fun GlobalMaterialBlurSettingsPage(
             valueText = { "${it.toInt()}%" },
         )
         Text(
-            "100% 为系统默认，重新打开界面生效。",
+            "100% — системное значение по умолчанию; вступит в силу при повторном открытии панели.",
             color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
             style = MiuixTheme.textStyles.footnote1,
             modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp),
         )
         SettingsSwitchItem(
-            "关闭背景缩放",
-            "通知中心与控制中心",
+            "Отключить масштабирование фона",
+            "Центр уведомлений и Центр управления",
             settings.shadeBackgroundScaleDisabled,
             { update(settings.copy(shadeBackgroundScaleDisabled = it)) },
         )
         SettingsSwitchItem(
-            "自定义背景压暗",
-            "通知中心、控制中心与设备互联",
+            "Своё затемнение фона",
+            "Центр уведомлений, Центр управления и MiLink (Device Center)",
             settings.globalBackgroundDimEnabled,
             { update(settings.copy(globalBackgroundDimEnabled = it)) },
         )
         SettingsSliderItemWithLabel(
-            label = "背景压暗程度",
+            label = "Степень затемнения фона",
             value = settings.globalBackgroundDimPercent,
             valueRange = 0f..100f,
             onValueChange = { update(settings.copy(globalBackgroundDimPercent = it)) },
@@ -95,7 +95,7 @@ internal fun GlobalMaterialBlurSettingsPage(
             valueText = { "${it.toInt()}%" },
         )
         Text(
-            "0% 不压暗，100% 纯黑。",
+            "0% — без затемнения, 100% — полностью чёрный фон.",
             color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
             style = MiuixTheme.textStyles.footnote1,
             modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp),
@@ -106,14 +106,14 @@ internal fun GlobalMaterialBlurSettingsPage(
 @Composable
 internal fun GlobalMaterialBlurEntry(settings: ModifierSettings, onOpen: () -> Unit) {
     val glass = when {
-        settings.disableShadeGlassHooks -> "Glass 已停用"
-        settings.globalGlassBlurEnabled -> "Glass：${settings.shadeCardGlassBlurRadius.toInt()} px"
-        else -> "Glass：系统默认"
+        settings.disableShadeGlassHooks -> "Glass отключён"
+        settings.globalGlassBlurEnabled -> "Glass: ${settings.shadeCardGlassBlurRadius.toInt()} px"
+        else -> "Glass: системный"
     }
     SettingsSection {
         NavigationSettingItem(
-            title = "全局玻璃材质与模糊",
-            summary = "统一光学参数：${if (settings.unifiedGlassEnabled && !settings.disableShadeGlassHooks) "已启用" else "未启用"}；$glass；背景模糊：${settings.globalBackgroundBlurPercent.toInt()}%",
+            title = "Глобальный стеклянный материал и размытие",
+            summary = "Единые оптические параметры: ${if (settings.unifiedGlassEnabled && !settings.disableShadeGlassHooks) "вкл." else "выкл."}; $glass; размытие фона: ${settings.globalBackgroundBlurPercent.toInt()}%",
             onClick = onOpen,
         )
     }
