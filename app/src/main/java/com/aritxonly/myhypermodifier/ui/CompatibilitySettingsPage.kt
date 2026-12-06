@@ -34,32 +34,32 @@ internal fun CompatibilitySettingsPage(
     val (failures, recoveredFailures) = remember(diagnostics) { HookDiagnosticPolicy.errorGroups(diagnostics) }
     fun copyError(text: String) {
         val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-        clipboard.setPrimaryClip(ClipData.newPlainText("Hook 错误日志", text))
-        android.widget.Toast.makeText(context, "已复制错误日志", android.widget.Toast.LENGTH_SHORT).show()
+        clipboard.setPrimaryClip(ClipData.newPlainText("Лог ошибок Hook", text))
+        android.widget.Toast.makeText(context, "Лог ошибок скопирован", android.widget.Toast.LENGTH_SHORT).show()
     }
-    HookErrorLogSection("Hook 错误日志", failures, ::copyError)
-    SettingsSection(topLabel = "模块恢复") {
+    HookErrorLogSection("Лог ошибок Hook", failures, ::copyError)
+    SettingsSection(topLabel = "Восстановление модуля") {
         SettingsSwitchItem(
-            "启用模块 Hook", "关闭后重启设备生效，功能设置保留",
+            "Включить Hook модуля", "Вступит в силу после перезагрузки устройства, настройки сохранятся",
             settings.moduleHooksEnabled,
             { update(settings.copy(moduleHooksEnabled = it)) },
         )
         SettingsSwitchItem(
-            "SystemUI 兼容模式", "跳过系统界面 Hook，重启 SystemUI 生效",
+            "Режим совместимости SystemUI", "Пропускать Hook системного интерфейса, перезапустите SystemUI для применения",
             settings.systemUiCompatibilityMode,
             { update(settings.copy(systemUiCompatibilityMode = it)) },
             enabled = settings.moduleHooksEnabled,
         )
     }
-    SettingsSection(topLabel = "自动恢复") {
+    SettingsSection(topLabel = "Автовосстановление") {
         Text(
-            "SystemUI 在 20 秒内连续启动 3 次时自动进入兼容模式，手动重启也会计入。保护持续生效，直到手动重试。",
+            "Если SystemUI перезапустится 3 раза подряд в течение 20 секунд, модуль автоматически перейдёт в режим совместимости (ручные перезапуски тоже учитываются). Защита активна до ручного сброса.",
             color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
             style = MiuixTheme.textStyles.footnote1,
             modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp),
         )
         NavigationSettingItem(
-            "重试 SystemUI Hook", "解除兼容模式，重启 SystemUI 后重新检测",
+            "Повторить попытку Hook SystemUI", "Отключить режим совместимости и перезапустить проверку после перезагрузки SystemUI",
             enabled = settings.moduleHooksEnabled,
             onClick = {
                 update(settings.copy(
@@ -69,49 +69,49 @@ internal fun CompatibilitySettingsPage(
             },
         )
     }
-    HookErrorLogSection("已恢复的 Hook 错误日志", recoveredFailures, ::copyError)
-    SettingsSection(topLabel = "功能可用性") {
+    HookErrorLogSection("Восстановленный лог ошибок Hook", recoveredFailures, ::copyError)
+    SettingsSection(topLabel = "Доступность функций") {
         if (features.isEmpty()) {
-            SettingItem("尚未检测", "重启目标应用后查看功能安装结果")
+            SettingItem("Ещё не проверено", "Перезапустите целевые приложения для проверки статуса установки функций")
         } else {
             Text(
-                "显示各功能最近一次安装结果。已安装表示 Hook 入口可用，实际效果需在对应界面验证。",
+                "Показывает последний результат установки каждой функции. «Установлено» означает, что точка входа Hook доступна, но фактический эффект нужно проверить в интерфейсе.",
                 color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                 style = MiuixTheme.textStyles.footnote1,
                 modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp),
             )
             features.forEach { item ->
                 SettingItem(
-                    "${item.feature} · ${if (item.warning) "不可用" else "已安装"}",
+                    "${item.feature} · ${if (item.warning) "Недоступно" else "Установлено"}",
                     "${formatDiagnosticTime(item.time)} · ${item.packageName}" +
                         if (item.warning) "\n${item.detail}" else "",
                 )
             }
         }
     }
-    SettingsSection(topLabel = "注入日志") {
+    SettingsSection(topLabel = "Лог инжекта") {
         SettingsSwitchItem(
-            "自动清理日志", "保留最近 7 天，最多 120 条记录",
+            "Автоочистка логов", "Хранить за последние 7 дней, не более 120 записей",
             autoClean, {
                 autoClean = it
                 HookDiagnosticStore.setAutoClean(context, it)
             },
         )
         if (diagnostics.isEmpty()) {
-            SettingItem("暂无日志", "")
+            SettingItem("Логов пока нет", "")
         } else {
-            NavigationSettingItem("复制日志", "", onClick = {
+            NavigationSettingItem("Копировать лог", "", onClick = {
                 val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                clipboard.setPrimaryClip(ClipData.newPlainText("MyHyperModifier Hook 日志",
+                clipboard.setPrimaryClip(ClipData.newPlainText("Лог Hook MyHyperModifier",
                     diagnostics.joinToString("\n") { item ->
                         "${formatDiagnosticTime(item.time)} ${if (item.warning) "WARN" else "INFO"} " +
                             "${item.packageName} ${item.feature}: ${item.detail}"
                     }))
             })
-            NavigationSettingItem("清空日志", "", onClick = { HookDiagnosticStore.clear(context) })
+            NavigationSettingItem("Очистить лог", "", onClick = { HookDiagnosticStore.clear(context) })
             diagnostics.forEach { item ->
                 SettingItem(
-                    "${if (item.warning) "安装失败" else if (item.feature == "模块注入") "已进入进程" else "已安装"} · ${item.feature}",
+                    "${if (item.warning) "Ошибка установки" else if (item.feature == "模块注入" || item.feature == "Инжект модуля") "Внедрено в процесс" else "Установлено"} · ${item.feature}",
                     "${formatDiagnosticTime(item.time)} · ${item.packageName}\n${item.detail}",
                 )
             }
@@ -122,7 +122,7 @@ internal fun CompatibilitySettingsPage(
 @Composable
 private fun HookErrorLogSection(title: String, failures: List<HookDiagnostic>, copyError: (String) -> Unit) {
     if (failures.isNotEmpty()) SettingsSection(topLabel = title) {
-        NavigationSettingItem("复制全部错误", "${failures.size} 条", onClick = {
+        NavigationSettingItem("Копировать все ошибки", "${failures.size} шт.", onClick = {
             copyError(failures.joinToString("\n") { "${formatDiagnosticTime(it.time)} ${it.packageName} ${it.feature}: ${it.detail}" })
         })
         failures.forEach { item ->
