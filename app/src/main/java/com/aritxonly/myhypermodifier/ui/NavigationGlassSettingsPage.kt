@@ -47,26 +47,26 @@ internal fun NavigationGlassSettingsPage(
     fun normalizedHeight(value: Float): Float = if (value < 18f) 0f
         else ((value / 2f).roundToInt() * 2).coerceIn(36, 80).toFloat()
     SettingsScrollPage(padding, onScroll) {
-        SettingsSection(topLabel = "模糊度") {
+        SettingsSection(topLabel = "Размытие") {
             NavigationMaterialRadiusSlider(value = preview.blurRadius, enabled = true,
                 onValueChange = { preview = preview.copy(blurRadius = it) },
                 onValueChangeFinished = { commit() })
         }
         AdvancedMaterialPreviewCard(preview.blurRadius, preview.fineTuning, true, bottomLiftDp = lift, useOfficialMiuixGlass = false)
-        SettingsSection(topLabel = "底栏位置") {
-            SettingItem("底栏额外抬高", "${lift.toInt()} dp · 在系统导航栏间距之外增加")
+        SettingsSection(topLabel = "Положение нижней панели") {
+            SettingItem("Дополнительный подъём панели", "${lift.toInt()} dp · добавляется поверх отступа системной панели навигации")
             Slider(value = lift, valueRange = 0f..48f, steps = 47,
                 onValueChange = { lift = it }, onValueChangeFinished = { commit() },
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 8.dp))
         }
-        SettingsSection(topLabel = "底栏尺寸") {
+        SettingsSection(topLabel = "Размеры нижней панели") {
             val active = geometry.activeGeometry()
             SettingsSwitchItem(
-                label = "同步至所有底栏",
+                label = "Синхронизировать для всех панелей",
                 supportingText = if (geometry.syncAll) {
-                    "当前设置会统一应用到所有悬浮底栏"
+                    "Текущие настройки применяются ко всем плавающим нижним панелям"
                 } else {
-                    "关闭后只调节所选底栏，其他底栏保持原尺寸"
+                    "При отключении настраивается только выбранная панель, остальные сохраняют исходные размеры"
                 },
                 checked = geometry.syncAll,
                 onCheckedChange = { commitGeometry(geometry.copy(syncAll = it)) },
@@ -77,8 +77,8 @@ internal fun NavigationGlassSettingsPage(
                     it.key == geometry.selectedTarget
                 }.coerceAtLeast(0)
                 WindowDropdownPreference(
-                    title = "调节对象",
-                    summary = "逐底栏保存左侧边距、宽度和高度",
+                    title = "Объект настройки",
+                    summary = "Сохранять левый отступ, ширину и высоту отдельно для каждой панели",
                     items = visibleTargets.map { it.label },
                     selectedIndex = selectedIndex,
                     onSelectedIndexChange = {
@@ -91,8 +91,8 @@ internal fun NavigationGlassSettingsPage(
                 )
             }
             SettingItem(
-                "横向左边距",
-                "${active.leftMarginDp.roundToInt()} dp · 在现有对齐位置右侧增加",
+                "Горизонтальный отступ слева",
+                "${active.leftMarginDp.roundToInt()} dp · добавляется справа от текущего выравнивания",
             )
             Slider(
                 value = active.leftMarginDp,
@@ -105,8 +105,8 @@ internal fun NavigationGlassSettingsPage(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 8.dp),
             )
             SettingItem(
-                "底栏宽度",
-                if (active.maximumWidthDp == 0f) "自动 · 跟随当前底栏规则"
+                "Ширина нижней панели",
+                if (active.maximumWidthDp == 0f) "Авто · по правилам текущей панели"
                 else "${active.maximumWidthDp.roundToInt()} dp",
             )
             Slider(
@@ -122,8 +122,8 @@ internal fun NavigationGlassSettingsPage(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 8.dp),
             )
             SettingItem(
-                "底栏高度",
-                if (active.heightDp == 0f) "自动 · 跟随当前底栏规则"
+                "Высота нижней панели",
+                if (active.heightDp == 0f) "Авто · по правилам текущей панели"
                 else "${active.heightDp.roundToInt()} dp",
             )
             Slider(
@@ -137,7 +137,7 @@ internal fun NavigationGlassSettingsPage(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 8.dp),
             )
         }
-        SettingsSection(topLabel = "高级参数调节") {
+        SettingsSection(topLabel = "Расширенная настройка параметров") {
             AdvancedMaterialFineTuningPanel(
                 value = preview.fineTuning,
                 onValueChange = { preview = preview.copy(fineTuning = it.normalized()) },
@@ -147,7 +147,7 @@ internal fun NavigationGlassSettingsPage(
                     val json = org.json.JSONObject().put("format", "myhypermodifier-navigation-glass")
                         .put("version", 1).put("parameters", preview.encode()).put("liftDp", lift).toString(2)
                     clipboard.setText(AnnotatedString(json))
-                    Toast.makeText(context, "参数已复制", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, "Параметры скопированы", Toast.LENGTH_SHORT).show()
                 },
                 onReset = {
                     lift = ModuleDefaultValues.HYPER_GLASSIFY_HIDDEN_NAVIGATION_LIFT
@@ -155,8 +155,8 @@ internal fun NavigationGlassSettingsPage(
                 },
             )
         }
-        SettingsSection(topLabel = "开源参考") {
-            SettingItem("AndroidLiquidGlass · Apache-2.0", "Shader 设计参考 · 查看开源项目", onClick = {
+        SettingsSection(topLabel = "Открытые исходники") {
+            SettingItem("AndroidLiquidGlass · Apache-2.0", "Референс шейдеров · Открыть проект", onClick = {
                 context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW,
                     android.net.Uri.parse("https://github.com/Kyant0/AndroidLiquidGlass")))
             })
