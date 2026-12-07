@@ -69,8 +69,8 @@ internal fun PhoneImageSettingsPage(
     var feedback by remember { mutableStateOf<String?>(null) }
     var catalogRevision by remember { mutableStateOf(0) }
     val selectedLabel = when (settings.aboutPhoneImageSource) {
-        "auto" -> "自动匹配 · ${presets[detected] ?: "通用手机"}"
-        "custom" -> "自定义图片"
+        "auto" -> "Автовыбор · ${presets[detected] ?: "Стандартный смартфон"}"
+        "custom" -> "Своё изображение"
         else -> presets[settings.aboutPhoneImageSource] ?: settings.aboutPhoneImageSource
     }
 
@@ -89,7 +89,7 @@ internal fun PhoneImageSettingsPage(
                 bitmap = withContext(Dispatchers.IO) { PhoneImageSettings.loadPreview(context, snapshot, detected) }
             }
         } catch (cancelled: CancellationException) { throw cancelled }
-        catch (failure: Exception) { error = "在线预设暂不可用，已保留本地缓存。${failure.message.orEmpty()}" }
+        catch (failure: Exception) { error = "Онлайн-пресеты временно недоступны, используется локальный кэш. ${failure.message.orEmpty()}" }
         finally { loading = false }
     }
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
@@ -99,9 +99,9 @@ internal fun PhoneImageSettingsPage(
                 val encoded = withContext(Dispatchers.IO) { PhoneImageSettings.importImage(context, uri) }
                 val value = PhoneImageSettings.withTransform(currentSettings, "custom", 0f, 0f, 1f)
                 update(value.copy(aboutPhoneImageSource = "custom", aboutPhoneCustomImage = encoded))
-                feedback = "图片已保存。"
+                feedback = "Изображение сохранено."
             } catch (cancelled: CancellationException) { throw cancelled }
-            catch (failure: Exception) { error = failure.message ?: "无法导入图片。" }
+            catch (failure: Exception) { error = failure.message ?: "Не удалось импортировать изображение." }
             finally { busy = false }
         }
     }
@@ -122,9 +122,9 @@ internal fun PhoneImageSettingsPage(
                     }
                 }
                 catalogRevision++
-                feedback = "已导入 ${items.size} 个预设，可离线选择使用。"
+                feedback = "Импортировано пресетов: ${items.size} (доступны офлайн)."
             } catch (cancelled: CancellationException) { throw cancelled }
-            catch (failure: Exception) { error = failure.message ?: "无法导入预设包。" }
+            catch (failure: Exception) { error = failure.message ?: "Не удалось импортировать пакет пресетов." }
             finally { busy = false }
         }
     }
@@ -140,15 +140,15 @@ internal fun PhoneImageSettingsPage(
                 presets = items.associate { it.id to it.name }
                 withContext(Dispatchers.IO) { PhonePresetRepository.ensureSelected(context, snapshot) }
                 bitmap = withContext(Dispatchers.IO) { PhoneImageSettings.loadPreview(context, snapshot, detected) }
-                feedback = "预设已刷新，本地缓存可离线使用。"
+                feedback = "Пресеты обновлены, локальный кэш доступен офлайн."
             } catch (cancelled: CancellationException) { throw cancelled }
-            catch (failure: Exception) { error = failure.message ?: "无法刷新在线预设。" }
+            catch (failure: Exception) { error = failure.message ?: "Не удалось обновить онлайн-пресеты." }
             finally { busy = false; refreshing = false }
         }
     }
     RefreshableSettingsContent(padding, refreshing, ::refreshPresets) {
         SettingsScrollPage(padding, onScroll) {
-            SettingsSection(topLabel = "图片预览（3 倍）") {
+            SettingsSection(topLabel = "Предпросмотр изображения (3×)") {
                 Text(selectedLabel, modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp))
                 Box(Modifier.fillMaxWidth().padding(bottom = 16.dp), contentAlignment = Alignment.Center) {
                     AndroidView(
@@ -157,91 +157,93 @@ internal fun PhoneImageSettingsPage(
                         modifier = Modifier.size(192.dp),
                     )
                 }
-                if (loading) Text("正在加载图片预设…", modifier = Modifier.padding(20.dp))
+                if (loading) Text("Загрузка пресетов изображений…", modifier = Modifier.padding(20.dp))
             }
             if (settings.aboutPhoneImageSource == "custom") {
-                SettingsSection(topLabel = "自定义图片调整") {
-                    SettingsSliderItemWithLabel("X 偏移", x, -96f..96f, { x = it; xText = it.toString() },
+                SettingsSection(topLabel = "Настройка своего изображения") {
+                    SettingsSliderItemWithLabel("Смещение по X", x, -96f..96f, { x = it; xText = it.toString() },
                         enabled = !busy, valueText = { String.format(Locale.ROOT, "%.1f dp", it) })
-                    SettingsSliderItemWithLabel("Y 偏移", y, -96f..96f, { y = it; yText = it.toString() },
+                    SettingsSliderItemWithLabel("Смещение по Y", y, -96f..96f, { y = it; yText = it.toString() },
                         enabled = !busy, valueText = { String.format(Locale.ROOT, "%.1f dp", it) })
-                    SettingsSliderItemWithLabel("缩放", scale, .1f..4f, { scale = it; scaleText = it.toString() },
+                    SettingsSliderItemWithLabel("Масштаб", scale, .1f..4f, { scale = it; scaleText = it.toString() },
                         enabled = !busy, valueText = { String.format(Locale.ROOT, "%.2f ×", it) })
                     TextField(value = xText, onValueChange = {
                         xText = it
                         if (validNumber(it, -96f..96f)) x = it.toFloat()
-                    }, label = "X 精确值（dp）", singleLine = true, enabled = !busy,
+                    }, label = "Точное значение X (dp)", singleLine = true, enabled = !busy,
                         modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 4.dp))
                     TextField(value = yText, onValueChange = {
                         yText = it
                         if (validNumber(it, -96f..96f)) y = it.toFloat()
-                    }, label = "Y 精确值（dp）", singleLine = true, enabled = !busy,
+                    }, label = "Точное значение Y (dp)", singleLine = true, enabled = !busy,
                         modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 4.dp))
                     TextField(value = scaleText, onValueChange = {
                         scaleText = it
                         if (validNumber(it, .1f..4f)) scale = it.toFloat()
-                    }, label = "缩放精确值", singleLine = true, enabled = !busy,
+                    }, label = "Точный масштаб", singleLine = true, enabled = !busy,
                         modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 4.dp))
-                    if (!valid) Text("偏移范围为 -96～96 dp，缩放范围为 0.1～4。",
+                    if (!valid) Text("Диапазон смещения: от -96 до 96 dp, масштаб: от 0.1 до 4.",
                         color = MiuixTheme.colorScheme.error, modifier = Modifier.padding(20.dp))
-                    Text("正 X 向右，正 Y 向下。保存后重启系统设置生效。",
+                    Text("Положительный X — вправо, положительный Y — вниз. После сохранения перезапустите «Настройки».",
                         color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                         modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp))
                     Button(onClick = {
                         update(PhoneImageSettings.withTransform(currentSettings, "custom", x, y, scale))
-                        feedback = "参数已保存。"
+                        feedback = "Параметры сохранены."
                     }, enabled = !busy && valid,
-                        modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp)) { Text("保存参数") }
-                    SettingItem("恢复默认参数", "", enabled = !busy, onClick = {
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp)) { Text("Сохранить параметры") }
+                    SettingItem("Сбросить параметры по умолчанию", "", enabled = !busy, onClick = {
                         x = 0f; y = 0f; scale = 1f
                         xText = "0.0"; yText = "0.0"; scaleText = "1.0"
                         update(PhoneImageSettings.withTransform(currentSettings, "custom", x, y, scale))
+
+
                     })
                 }
             }
-            SettingsSection(topLabel = "预设管理") {
+            SettingsSection(topLabel = "Управление пресетами") {
                 TextField(value = sourceUrl, onValueChange = { sourceUrl = it.trim() },
-                    label = "GitHub raw 清单地址", singleLine = true, enabled = !busy,
+                    label = "URL списка GitHub raw", singleLine = true, enabled = !busy,
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp))
                 Button(onClick = { update(currentSettings.copy(aboutPhonePresetUrl = sourceUrl)) },
                     enabled = !busy && PhonePresetRepository.validUrl(sourceUrl) && sourceUrl != settings.aboutPhonePresetUrl,
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp)) { Text("保存预设源") }
-                SettingItem("下载全部预设到缓存", "", enabled = !busy && !loading, onClick = {
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp)) { Text("Сохранить источник пресетов") }
+                SettingItem("Скачать все пресеты в кэш", "", enabled = !busy && !loading, onClick = {
                     coroutine.launch {
-                        busy = true; error = null; feedback = "正在下载全部预设…"
+                        busy = true; error = null; feedback = "Скачивание всех пресетов…"
                         try {
                             val snapshot = currentSettings
                             val count = withContext(Dispatchers.IO) {
                                 PhonePresetRepository.downloadAll(context, snapshot.aboutPhonePresetUrl)
                             }
-                            feedback = "已缓存 $count 个预设，可离线切换机型。"
+                            feedback = "Закэшировано пресетов: $count (доступны офлайн)."
                         } catch (cancelled: CancellationException) { throw cancelled }
-                        catch (failure: Exception) { error = failure.message ?: "下载失败，已完成的图片会保留在缓存中。"; feedback = null }
+                        catch (failure: Exception) { error = failure.message ?: "Ошибка скачивания; уже загруженные изображения сохранены в кэше."; feedback = null }
                         finally { busy = false }
                     }
                 })
-                SettingItem("一键导入预设包", "", enabled = !busy, onClick = {
+                SettingItem("Импортировать пакет пресетов", "", enabled = !busy, onClick = {
                     packagePicker.launch(arrayOf("application/zip", "application/x-zip-compressed", "application/octet-stream"))
                 })
             }
-            SettingsSection(topLabel = "图片来源") {
-                SettingItem("自动匹配机型", "", enabled = !busy, onClick = {
+            SettingsSection(topLabel = "Источник изображения") {
+                SettingItem("Автоподбор по модели устройства", "", enabled = !busy, onClick = {
                     update(currentSettings.copy(aboutPhoneImageSource = "auto"))
-                }, trailingContent = { if (settings.aboutPhoneImageSource == "auto") Text("已选") })
-                SettingItem("上传图片", "", enabled = !busy, onClick = { picker.launch(arrayOf("image/*")) })
+                }, trailingContent = { if (settings.aboutPhoneImageSource == "auto") Text("Выбрано") })
+                SettingItem("Загрузить изображение", "", enabled = !busy, onClick = { picker.launch(arrayOf("image/*")) })
                 if (settings.aboutPhoneCustomImage.isNotEmpty()) {
-                    SettingItem("使用已上传的图片", "", enabled = !busy, onClick = {
+                    SettingItem("Использовать загруженное изображение", "", enabled = !busy, onClick = {
                         update(currentSettings.copy(aboutPhoneImageSource = "custom"))
-                    }, trailingContent = { if (settings.aboutPhoneImageSource == "custom") Text("已选") })
+                    }, trailingContent = { if (settings.aboutPhoneImageSource == "custom") Text("Выбрано") })
                 }
             }
-            SettingsSection(topLabel = "预设图片") {
-                if (presets.isEmpty()) Text("刷新在线预设或导入 ZIP 预设包后，支持机型会显示在这里。",
+            SettingsSection(topLabel = "Пресеты изображений") {
+                if (presets.isEmpty()) Text("После обновления онлайн-пресетов или импорта ZIP-пакета здесь появятся поддерживаемые модели.",
                     modifier = Modifier.padding(20.dp))
                 // Keep IDs and order stable if the catalog finishes refreshing while open.
                 val options = if (presetMenuExpanded) presetMenuItems else presets.toList()
                 WindowDropdownPreference(
-                    title = "选择预设图片",
+                    title = "Выбрать пресет изображения",
                     entry = DropdownEntry(options.map { (asset, label) ->
                         DropdownItem(
                             text = label,
