@@ -53,8 +53,8 @@ internal fun PowerAnalysisSection(containerAlpha: Float) {
                     checkNotNull(context.contentResolver.openOutputStream(uri)).use {
                         PowerAnalysisReport.export(context, selected, it)
                     }
-                    "报告已导出"
-                }.getOrElse { "导出失败：${it.message}" }
+                    "Отчёт экспортирован"
+                }.getOrElse { "Ошибка экспорта: ${it.message}" }
             }
             busy = false
         }
@@ -76,7 +76,7 @@ internal fun PowerAnalysisSection(containerAlpha: Float) {
                 try {
                     message = withContext(Dispatchers.IO) {
                         runCatching { PowerAnalysisCollector.finish(context, state.start); null }
-                            .getOrElse { "结束采集失败：${it.message}" }
+                            .getOrElse { "Ошибка завершения сбора данных: ${it.message}" }
                     }
                     state = PowerAnalysisStore.state(context)
                 } finally {
@@ -86,20 +86,20 @@ internal fun PowerAnalysisSection(containerAlpha: Float) {
             delay(5_000)
         }
     }
-    SettingsSection(topLabel = "性能分析", containerAlpha = containerAlpha) {
-        SettingItem("熄屏功耗测试", when {
-            state.due -> "正在补齐结束数据…"
-            state.active -> "剩余约 ${((state.end - now + 59_999) / 60_000).coerceAtLeast(0)} 分钟 · 已采样 ${state.count} 次\n${state.status}"
-            state.start > 0 -> "已结束 · 已采样 ${state.count} 次\n${state.status}"
-            else -> "分析电池变化与宿主进程，包含其他 LSP 模块的排查线索。"
+    SettingsSection(topLabel = "Анализ производительности и энергопотребления", containerAlpha = containerAlpha) {
+        SettingItem("Тест расхода заряда в режиме ожидания", when {
+            state.due -> "Сбор итоговых данных…"
+            state.active -> "Осталось около ${((state.end - now + 59_999) / 60_000).coerceAtLeast(0)} мин · замеров: ${state.count}\n${state.status}"
+            state.start > 0 -> "Завершено · замеров: ${state.count}\n${state.status}"
+            else -> "Анализ расхода заряда батареи и процессов-хостов, включая диагностику других модулей LSPosed."
         })
         if (!state.active) {
-            NavigationSettingItem("监测时长", "$minutes 分钟 · 点击切换 15 / 30 分钟",
+            NavigationSettingItem("Длительность замера", "$minutes мин · нажмите для переключения 15 / 30 мин",
                 enabled = !busy, onClick = { minutes = if (minutes == 15) 30 else 15 })
-            SettingsSwitchItem("读取整机统计（Root）", "开始后请求 Root，用于读取 CPU、唤醒及电池统计；拒绝后仍可采集基础电池数据。",
+            SettingsSwitchItem("Системная статистика (Root)", "Запросить Root после старта для чтения статистики CPU, пробуждений и батареи; при отказе собираются только базовые данные.",
                 root, { root = it }, enabled = !busy)
         }
-        NavigationSettingItem(if (state.active) "提前结束" else "开始监测", "基线就绪后熄屏，期间只采集首尾两次；结束任务可能被休眠推迟，打开本页会补齐。",
+        NavigationSettingItem(if (state.active) "Завершить досрочно" else "Начать замер", "После подготовки выключите экран — замеры делаются в начале и в конце; завершение может быть отложено глубоким сном и выполнится при открытии этой страницы.",
             enabled = !busy && exportStart == 0L, onClick = {
                 busy = true
                 scope.launch {
@@ -108,32 +108,32 @@ internal fun PowerAnalysisSection(containerAlpha: Float) {
                             if (state.active) PowerAnalysisCollector.finish(context, state.start, manual = true)
                             else PowerAnalysisStore.start(context, root, minutes)
                             null
-                        }.getOrElse { "操作失败：${it.message}" }
+                        }.getOrElse { "Ошибка операции: ${it.message}" }
                     }
                     state = PowerAnalysisStore.state(context)
                     busy = false
                 }
             })
         if (state.start > 0) {
-            NavigationSettingItem("查看报告", "显示首尾消耗、深度休眠比例与亮屏时间增量。", enabled = !busy, onClick = {
+            NavigationSettingItem("Просмотреть отчёт", "Показывает начальный и конечный расход, долю глубокого сна и время работы экрана.", enabled = !busy, onClick = {
                 busy = true
                 scope.launch {
                     val result = withContext(Dispatchers.IO) { runCatching { PowerAnalysisReport.text(context, state) } }
                     report = result.getOrNull()
-                    message = result.exceptionOrNull()?.let { "读取失败：${it.message}" }
+                    message = result.exceptionOrNull()?.let { "Ошибка чтения: ${it.message}" }
                     busy = false
                 }
             })
-            NavigationSettingItem("导出报告与原始数据", "保存 ZIP 到选择的位置；包含设备、应用列表和电池统计。", enabled = !busy && exportStart == 0L,
+            NavigationSettingItem("Экспорт отчёта и исходных данных", "Сохранить ZIP-архив в выбранную папку (включает данные об устройстве, список приложений и статистику батареи).", enabled = !busy && exportStart == 0L,
                 onClick = { exportStart = state.start; exportEnd = state.end; exporter.launch("HyperModifier-power-${state.start}.zip") })
         }
-        SettingItem("分析范围", "模块耗电通常计入被注入的应用或 SystemUI；同一宿主内多个模块需通过开关对照区分。数据仅存本机，保留最近三轮。")
-        message?.let { SettingItem("操作结果", it) }
+        SettingItem("Область анализа", "Энергопотребление модулей обычно учитывается в процессах целевых приложений или SystemUI; для разделения влияния нескольких модулей в одном процессе отключайте их по очереди. Данные хранятся только локально (последние 3 замера).")
+        message?.let { SettingItem("Результат операции", it) }
     }
     report?.let { text ->
-        DeadlinerMiuixDialog(true, "性能分析报告", null, { report = null }) {
+        DeadlinerMiuixDialog(true, "Отчёт об энергопотреблении", null, { report = null }) {
             Text(text, modifier = Modifier.heightIn(max = 360.dp).verticalScroll(rememberScrollState()).padding(vertical = 12.dp))
-            TextButton("关闭", { report = null })
+            TextButton("Закрыть", { report = null })
         }
     }
 }
