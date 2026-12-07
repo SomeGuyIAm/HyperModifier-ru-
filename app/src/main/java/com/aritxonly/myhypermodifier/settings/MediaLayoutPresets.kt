@@ -20,11 +20,11 @@ internal object MediaLayoutPresets {
             }
 
     fun label(preset: String): String = when (preset) {
-        SYSTEM -> "系统默认"
-        COMPACT -> "紧凑"
-        LARGE_COVER -> "大封面"
-        STANDARD -> "标准"
-        else -> "自定义"
+        SYSTEM -> "По умолчанию"
+        COMPACT -> "Компактный"
+        LARGE_COVER -> "Большая обложка"
+        STANDARD -> "Стандартный"
+        else -> "Пользовательский"
     }
 
     fun height(settings: ModifierSettings, preset: String, island: Boolean = false): Float {
