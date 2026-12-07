@@ -509,128 +509,128 @@ import top.yukonga.miuix.kmp.preference.WindowDropdownPreference
                 settings.controlCenterShowBatteryPercent,
         )
     }
-    SettingsSection(topLabel = "状态栏时间") {
+        SettingsSection(topLabel = "Время в строке состояния") {
         SettingsSwitchItem(
-            "24 小时制隐藏小时前导零",
-            "08:05 → 8:05，通知中心同步",
+            "Скрывать ведущий ноль в 24-часовом формате",
+            "08:05 → 8:05, синхронизируется с Центром уведомлений",
             settings.statusBarHideClockLeadingZero,
             { update(settings.copy(statusBarHideClockLeadingZero = it)) },
         )
         SettingsSwitchItem(
-            "时间显示秒数",
+            "Показывать секунды",
             "",
             settings.statusBarShowSeconds,
             { update(settings.copy(statusBarShowSeconds = it)) },
         )
     }
-    SettingsSection(topLabel = "状态栏信号") {
+    SettingsSection(topLabel = "Значки сети в строке состояния") {
         SettingsSwitchItem(
-            "圆润信号和 WLAN 图标",
+            "Скруглённые значки мобильной сети и Wi-Fi",
             "",
             settings.roundedNetworkIcons,
             { update(settings.copy(roundedNetworkIcons = it)) },
         )
         SettingsSwitchItem(
-            "Wi-Fi 下隐藏信号角标",
-            "隐藏移动信号左上角的 4G/5G 标识",
+            "Скрывать значок типа сети при подключении к Wi-Fi",
+            "Скрывает индикатор 4G/5G в левом верхнем углу значка мобильной сети",
             settings.statusBarHideMobileTypeOnWifi,
             { update(settings.copy(statusBarHideMobileTypeOnWifi = it)) },
         )
         SettingsSwitchItem(
-            "隐藏移动网络上下行箭头",
+            "Скрыть стрелки активности мобильной сети",
             "",
             settings.statusBarHideMobileActivity,
             { update(settings.copy(statusBarHideMobileActivity = it)) },
         )
         SettingsSwitchItem(
-            "隐藏 Wi-Fi 上下行箭头",
+            "Скрыть стрелки активности Wi-Fi",
             "",
             settings.statusBarHideWifiActivity,
             { update(settings.copy(statusBarHideWifiActivity = it)) },
         )
         SettingsSwitchItem(
-            "隐藏 Wi-Fi 网络制式",
-            "隐藏 Wi-Fi 图标旁的制式数字，例如 Wi-Fi 7 的 7",
+            "Скрыть стандарт сети Wi-Fi",
+            "Скрывает цифру стандарта рядом со значком Wi-Fi (например, 7 для Wi-Fi 7)",
             settings.statusBarHideWifiStandard,
             { update(settings.copy(statusBarHideWifiStandard = it)) },
         )
     }
-    SettingsSection(topLabel = "移动网络上下行箭头位置") {
+    SettingsSection(topLabel = "Положение стрелок активности мобильной сети") {
         NetworkActivityOffsetSetting(
-            "水平偏移（正值向右）",
+            "Смещение по горизонтали (положительное — вправо)",
             settings.statusBarMobileActivityOffsetX,
             { update(settings.copy(statusBarMobileActivityOffsetX = it)) },
             enabled = !settings.statusBarHideMobileActivity,
         )
         NetworkActivityOffsetSetting(
-            "垂直偏移（正值向下）",
+            "Смещение по вертикали (положительное — вниз)",
             settings.statusBarMobileActivityOffsetY,
             { update(settings.copy(statusBarMobileActivityOffsetY = it)) },
             enabled = !settings.statusBarHideMobileActivity,
         )
     }
-    SettingsSection(topLabel = "Wi-Fi上下行箭头位置") {
+    SettingsSection(topLabel = "Положение стрелок активности Wi-Fi") {
         NetworkActivityOffsetSetting(
-            "水平偏移（正值向右）",
+            "Смещение по горизонтали (положительное — вправо)",
             settings.statusBarWifiActivityOffsetX,
             { update(settings.copy(statusBarWifiActivityOffsetX = it)) },
             enabled = !settings.statusBarHideWifiActivity,
         )
         NetworkActivityOffsetSetting(
-            "垂直偏移（正值向下）",
+            "Смещение по вертикали (положительное — вниз)",
             settings.statusBarWifiActivityOffsetY,
             { update(settings.copy(statusBarWifiActivityOffsetY = it)) },
             enabled = !settings.statusBarHideWifiActivity,
         )
     }
-    SettingsSection(topLabel = "移动信号左右边距") {
+    SettingsSection(topLabel = "Боковые отступы значка мобильной сети") {
         NetworkActivityOffsetSetting(
-            label = "左边距（正值增加）",
+            label = "Левый отступ (положительное — увеличить)",
             value = settings.statusBarMobileMarginLeft,
             onValueChange = { update(settings.copy(statusBarMobileMarginLeft = it)) },
             limit = 2f,
             step = 0.1f,
         )
         NetworkActivityOffsetSetting(
-            label = "右边距（正值增加）",
+            label = "Правый отступ (положительное — увеличить)",
             value = settings.statusBarMobileMarginRight,
             onValueChange = { update(settings.copy(statusBarMobileMarginRight = it)) },
             limit = 2f,
             step = 0.1f,
         )
     }
-    SettingsSection(topLabel = "WLAN 左右边距") {
-        NetworkActivityOffsetSetting("左边距", settings.statusBarWifiMarginLeft,
+    SettingsSection(topLabel = "Боковые отступы значка Wi-Fi") {
+        NetworkActivityOffsetSetting("Левый отступ", settings.statusBarWifiMarginLeft,
             { update(settings.copy(statusBarWifiMarginLeft = it)) }, limit = 2f, step = 0.1f)
-        NetworkActivityOffsetSetting("右边距", settings.statusBarWifiMarginRight,
+        NetworkActivityOffsetSetting("Правый отступ", settings.statusBarWifiMarginRight,
             { update(settings.copy(statusBarWifiMarginRight = it)) }, limit = 2f, step = 0.1f)
     }
-    SettingsSection(topLabel = "实时网速左右边距") {
+    SettingsSection(topLabel = "Боковые отступы индикатора скорости сети") {
         NetworkActivityOffsetSetting(
-            label = "左边距（正值增加）",
+            label = "Левый отступ (положительное — увеличить)",
             value = settings.statusBarNetworkSpeedMarginLeft,
             onValueChange = { update(settings.copy(statusBarNetworkSpeedMarginLeft = it)) },
             limit = 2f,
             step = 0.1f,
         )
         NetworkActivityOffsetSetting(
-            label = "右边距（正值增加）",
+            label = "Правый отступ (положительное — увеличить)",
             value = settings.statusBarNetworkSpeedMarginRight,
             onValueChange = { update(settings.copy(statusBarNetworkSpeedMarginRight = it)) },
             limit = 2f,
             step = 0.1f,
         )
     }
-    SettingsSection(topLabel = "状态栏网络类型") {
+    SettingsSection(topLabel = "Тип сети в строке состояния") {
         SettingsSwitchItem(
-            "独立 4G/5G 标识",
+            "Отдельный индикатор 4G/5G",
             "",
             settings.statusBarNetworkTypeEnabled,
             { update(settings.copy(statusBarNetworkTypeEnabled = it)) },
         )
         if (settings.statusBarNetworkTypeEnabled) {
             SettingsSliderItemWithLabel(
-                "文字大小",
+                "Размер шрифта",
                 settings.statusBarNetworkTypeSize,
                 10f..20f,
                 { update(settings.copy(statusBarNetworkTypeSize = it)) },
@@ -638,13 +638,13 @@ import top.yukonga.miuix.kmp.preference.WindowDropdownPreference
                 valueText = { "${settingNumber(it)} sp" },
             )
             SettingsSwitchItem(
-                "加粗文字",
+                "Жирный шрифт",
                 "",
                 settings.statusBarNetworkTypeBold,
                 { update(settings.copy(statusBarNetworkTypeBold = it)) },
             )
             SettingsSliderItemWithLabel(
-                "水平偏移",
+                "Смещение по горизонтали",
                 settings.statusBarNetworkTypeOffset,
                 -24f..24f,
                 { update(settings.copy(statusBarNetworkTypeOffset = it)) },
@@ -656,14 +656,14 @@ import top.yukonga.miuix.kmp.preference.WindowDropdownPreference
 }
 
 @Composable internal fun VolumeSettingsPage(padding: PaddingValues, settings: ModifierSettings, update: (ModifierSettings) -> Unit, onScroll: (Float) -> Unit) = SettingsScrollPage(padding, onScroll) {
-    SettingsSection(topLabel = "音量键弹出面板") {
+    SettingsSection(topLabel = "Всплывающая панель громкости") {
         SettingsSliderItemWithLabel(
-            "外层圆角",
-            settings.volumePanelRadius,
+            "Внешнее скругление",
+settings.volumePanelRadius,
             0f..64f,
             { update(settings.copy(volumePanelRadius = it)) },
             steps = 63,
-            valueText = { if (it == 0f) "系统默认" else "${settingNumber(it)} dp" },
+            valueText = { if (it == 0f) "По умолчанию" else "${settingNumber(it)} dp" },
         )
     }
 }
