@@ -39,7 +39,7 @@ internal fun loadGlassWidgetApps(context: Context): List<GlassWidgetApp> {
         }.sortedWith { a, b -> collator.compare(a.label, b.label) }
 }
 internal suspend fun requestDesktopWidgetInstances(context: Context): List<DesktopWidgetInstance> {
-    if (android.os.Build.VERSION.SDK_INT < 36) throw IllegalStateException("已添加小组件设置需要 Android 16 / HyperOS Runtime 桌面")
+    if (android.os.Build.VERSION.SDK_INT < 36) throw IllegalStateException("Настройка добавленных виджетов требует рабочий стол Android 16 / HyperOS Runtime")
     return try {
         withTimeout(8000) {
             suspendCancellableCoroutine { continuation ->
@@ -64,6 +64,6 @@ internal suspend fun requestDesktopWidgetInstances(context: Context): List<Deskt
             }
         }
     } catch (timeout: kotlinx.coroutines.TimeoutCancellationException) {
-        throw IllegalStateException("系统界面未响应，请确认作用域已启用，更新模块后重启手机")
+        throw IllegalStateException("SystemUI не отвечает. Убедитесь, что область применения (Scope) в LSPosed активна, и перезагрузите телефон после обновления модуля")
     }
 }
