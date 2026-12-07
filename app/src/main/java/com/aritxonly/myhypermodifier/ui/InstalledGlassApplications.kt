@@ -77,8 +77,11 @@ internal fun InstalledGlassApplications(onNavigate: (SettingsDestination) -> Uni
     val groups = remember(installed) {
         glassApplications.filter { installed?.contains(it.packageName) == true }.groupBy { it.category }
     }
-    if (installed == null || groups.isEmpty()) SettingsSection {
-        on(topLabel = category) {
+        if (installed == null || groups.isEmpty()) SettingsSection {
+        SettingItem(if (installed == null) "Поиск установленных приложений…" else "Поддерживаемые приложения не установлены", "")
+    }
+    groups.forEach { (category, apps) ->
+        SettingsSection(topLabel = category) {
             apps.forEach { app ->
                 NavigationSettingItem(app.name, "", onClick = { onNavigate(app.destination) },
                     leadingContent = { HomeAppIcon(app.packageName) })
