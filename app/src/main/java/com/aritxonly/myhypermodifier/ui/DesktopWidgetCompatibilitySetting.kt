@@ -102,7 +102,6 @@ internal fun DesktopWidgetCompatibilitySetting(enabled: Boolean) {
                     .setPrimaryClip(ClipData.newPlainText("Диагностика совместимости виджетов", report))
             }, modifier = Modifier.fillMaxWidth())
             TextButton("Закрыть", onClick = { showGuide = false }, modifier = Modifier.fillMaxWidth())
-Используйте код с осторожностью.
         }
     }
 }
