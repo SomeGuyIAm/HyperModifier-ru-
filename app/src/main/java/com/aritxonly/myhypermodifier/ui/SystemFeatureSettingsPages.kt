@@ -1104,35 +1104,36 @@ internal fun RestartScopeDialogContent(
 ) = Column(Modifier.padding(top = 8.dp)) {
     val editable = state == ScopeRestartState.Ready
     SettingItem(
-        "系统设置", "",
+            SettingItem(
+        "Системные настройки", "",
         enabled = editable && !restartSystem,
         trailingContent = { DeadlinerCheckbox(restartSettings, onSettingsChange, enabled = editable && !restartSystem) },
     )
     SettingItem(
-        "系统界面",
+        "Системный интерфейс (SystemUI)",
         "",
         enabled = editable && !restartSystem,
         trailingContent = { DeadlinerCheckbox(restartSystemUi, onSystemUiChange, enabled = editable && !restartSystem) },
     )
     SettingItem(
-        "系统桌面", "",
+        "Рабочий стол", "",
         enabled = editable && !restartSystem,
         trailingContent = { DeadlinerCheckbox(restartLauncher, onLauncherChange, enabled = editable && !restartSystem) },
     )
     SettingItem(
-        "控制中心组件",
+        "Компоненты Центра управления",
         "",
         enabled = editable && !restartSystem,
         trailingContent = { DeadlinerCheckbox(restartPlugin, onPluginChange, enabled = editable && !restartSystem) },
     )
     SettingItem(
-        "小米互联服务",
+        "Xiaomi Interconnectivity (MiLink)",
         "",
         enabled = editable && !restartSystem,
         trailingContent = { DeadlinerCheckbox(restartMiLink, onMiLinkChange, enabled = editable && !restartSystem) },
     )
     SettingItem(
-        "小米运动健康",
+        "Mi Fitness (Xiaomi Health)",
         "",
         enabled = editable && !restartSystem,
         trailingContent = {
@@ -1144,7 +1145,7 @@ internal fun RestartScopeDialogContent(
         },
     )
     SettingItem(
-        "小米音乐手机版",
+        "Mi Music (телефонная версия)",
         "",
         enabled = editable && !restartSystem,
         trailingContent = {
@@ -1156,7 +1157,7 @@ internal fun RestartScopeDialogContent(
         },
     )
     SettingItem(
-        "应用商店",
+        "GetApps (Магазин приложений)",
         "",
         enabled = editable && !restartSystem,
         trailingContent = {
@@ -1168,7 +1169,7 @@ internal fun RestartScopeDialogContent(
         },
     )
     SettingItem(
-        "米家",
+        "Mi Home",
         "",
         enabled = editable && !restartSystem,
         trailingContent = {
@@ -1180,7 +1181,7 @@ internal fun RestartScopeDialogContent(
         },
     )
     SettingItem(
-        "高德地图",
+        "Amap (Карты Gaode)",
         "",
         enabled = editable && !restartSystem,
         trailingContent = {
@@ -1198,27 +1199,27 @@ internal fun RestartScopeDialogContent(
         trailingContent = { DeadlinerCheckbox(restartSpotify, onSpotifyChange, enabled = editable && !restartSystem) },
     )
     SettingItem(
-        "蔚来汽车", "", enabled = editable && !restartSystem,
+        "NIO", "", enabled = editable && !restartSystem,
         trailingContent = { DeadlinerCheckbox(restartNio, onNioChange, enabled = editable && !restartSystem) },
     )
     SettingItem(
-        "支付宝",
+        "Alipay",
         "",
         enabled = editable && !restartSystem,
         trailingContent = { DeadlinerCheckbox(restartAlipay, onAlipayChange, enabled = editable && !restartSystem) },
     )
     SettingItem(
-        "抖音", "",
+        "Douyin", "",
         enabled = editable && !restartSystem,
         trailingContent = { DeadlinerCheckbox(restartDouyin, onDouyinChange, enabled = editable && !restartSystem) },
     )
     SettingItem(
-        "快手", "",
+        "Kuaishou", "",
         enabled = editable && !restartSystem,
         trailingContent = { DeadlinerCheckbox(restartKuaishou, onKuaishouChange, enabled = editable && !restartSystem) },
     )
     SettingItem(
-        "微信 / QQ",
+        "WeChat / QQ",
         "",
         enabled = editable && !restartSystem,
         onClick = {
