@@ -1104,7 +1104,6 @@ internal fun RestartScopeDialogContent(
 ) = Column(Modifier.padding(top = 8.dp)) {
     val editable = state == ScopeRestartState.Ready
     SettingItem(
-            SettingItem(
         "Системные настройки", "",
         enabled = editable && !restartSystem,
         trailingContent = { DeadlinerCheckbox(restartSettings, onSettingsChange, enabled = editable && !restartSystem) },
