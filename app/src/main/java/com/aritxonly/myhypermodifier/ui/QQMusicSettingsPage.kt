@@ -10,14 +10,14 @@ internal fun QQMusicSettingsPage(
     update: (ModifierSettings) -> Unit,
     onScroll: (Float) -> Unit,
 ) = SettingsScrollPage(padding, onScroll) {
-    SettingsSection(topLabel = "QQ音乐") {
+        SettingsSection(topLabel = "QQ Music") {
         SettingsSwitchItem(
-            "柔光玻璃悬浮底栏",
-            "保留原生 tab 顺序、点击路由与选中状态",
+            "Плавающая панель с матовым стеклом",
+            "Сохранить стандартный порядок вкладок, навигацию и индикацию выбора",
             settings.qqMusicFloatingNavigationEnabled,
             { update(settings.copy(qqMusicFloatingNavigationEnabled = it)) },
         )
-        SettingItem("参考版本", "20.9.5.8")
-        SettingItem("作用域", "在 LSPosed 中勾选 QQ音乐，保存后强行停止并重新打开。")
-    }
+        SettingItem("Поддерживаемая версия", "20.9.5.8")
+        SettingItem("Область применения (Scope)", "Выберите QQ Music в LSPosed, принудительно остановите приложение и откройте заново.")
+        }
 }
