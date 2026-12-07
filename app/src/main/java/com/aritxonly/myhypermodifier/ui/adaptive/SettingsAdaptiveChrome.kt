@@ -84,7 +84,7 @@ internal fun SettingsAdaptiveChrome(
                         leadingControl = {
                             IconButton(onClick = { expanded = true }) {
                                 Icon(androidx.compose.ui.res.painterResource(com.aritxonly.myhypermodifier.R.drawable.ic_home_apps),
-                                    "切换为侧边导航", Modifier.size(22.dp))
+                                    "Переключить на боковую навигацию", Modifier.size(22.dp))
                             }
                         },
                     )
