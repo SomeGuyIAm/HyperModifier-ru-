@@ -279,27 +279,27 @@ internal fun HeadsUpGlassSettingsPage(
             Button(
                 onClick = { update(scope.systemDefault(settings)) },
                 modifier = Modifier.weight(1f),
-            ) { Text("系统默认") }
+            ) { Text("Системные по умолчанию") }
         }
     }
     GlobalMaterialBlurEntry(settings, onOpenGlobalMaterialBlur)
-    SettingsSection(topLabel = "高级设置") {
+    SettingsSection(topLabel = "Расширенные настройки") {
         NavigationSettingItem(
-            title = "高级参数调整",
+            title = "Расширенная настройка параметров",
             summary = "",
             enabled = scope.enabled(settings),
             onClick = onOpenAdvanced,
         )
     }
-    SettingsSection(topLabel = "导入与导出") {
+    SettingsSection(topLabel = "Импорт и экспорт") {
         SettingItem(
-            headlineText = "导入预设",
-            supportingText = "导入后会覆盖当前设置并启用自定义效果",
+            headlineText = "Импорт пресета",
+            supportingText = "Импорт перезапишет текущие настройки и включит пользовательский эффект",
             onClick = { onOpenPresetDialog(HeadsUpGlassPresetDialogMode.Import) },
         )
         SettingItem(
-            headlineText = if (scope == GlassParameterScope.ShadeCards) "导出共用材质参数" else "导出已保存的亮暗参数",
-            supportingText = "即使当前为系统默认，也可备份保留的自定义参数",
+            headlineText = if (scope == GlassParameterScope.ShadeCards) "Экспорт общих параметров материала" else "Экспорт сохранённых параметров светлой/тёмной тем",
+            supportingText = "Позволяет сохранить резервную копию ваших параметров, даже если сейчас выбран системный профиль",
             onClick = { onOpenPresetDialog(HeadsUpGlassPresetDialogMode.Export) },
         )
     }
@@ -317,8 +317,8 @@ internal fun HeadsUpGlassAdvancedSettingsPage(
 ) = SettingsScrollPage(padding, {}, scrollState) {
     Text(
         if (scope == GlassParameterScope.ShadeCards) {
-            "通知/控制中心、亮暗模式共用一套调整。显示值相对原生基准产生偏移，例如混合亮度从 -0.02 改到 0.18，所有卡片增加 0.20；仍保留各卡片原有差异。"
-        } else "拖动滑块微调，点击名称输入精确数值。保留项建议保持 0，固定项建议保持 1。",
+            "Центр уведомлений, Центр управления, а также светлая и тёмная темы используют общие настройки. Отображаемые значения задают смещение относительно системного профиля (например, изменение яркости смешивания с -0.02 на 0.18 добавит +0.20 ко всем карточкам), сохраняя их исходные различия."
+        } else "Перетаскивайте ползунки для тонкой настройки или нажмите на название для точного ввода числа. Зарезервированные параметры рекомендуется оставлять равными 0, а фиксированные — 1.",
         color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
         style = MiuixTheme.textStyles.footnote1,
         modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp),
@@ -395,7 +395,7 @@ internal fun HeadsUpGlassSliderItem(
                 Text(parameter.summary, color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                     style = MiuixTheme.textStyles.footnote1)
                 if (scope == GlassParameterScope.ShadeCards) {
-                    Text("相对原生偏移：${formatGlassParameter(draft.value - ShadeCardGlassPolicy.defaults()[index])}",
+                    Text("Смещение от системного: ${formatGlassParameter(draft.value - ShadeCardGlassPolicy.defaults()[index])}",
                         color = MiuixTheme.colorScheme.onSurfaceVariantSummary, style = MiuixTheme.textStyles.footnote1)
                 }
             }
@@ -439,10 +439,10 @@ internal fun HeadsUpGlassParameterDialog(
         show = true,
         title = "${currentTarget.index.toString().padStart(2, '0')} · ${definition.label}",
         summary = when (currentTarget.index) {
-            18 -> "固定项，建议保持 1。"
-            in 36..39 -> "保留项，建议保持 0。"
+            18 -> "Фиксированный параметр, рекомендуется оставить 1."
+            in 36..39 -> "Зарезервированный параметр, рекомендуется оставить 0."
             else -> definition.summary +
-                if (scope == GlassParameterScope.ShadeCards) "原生基准：${scope.defaults(currentTarget.dark)[currentTarget.index]}；修改量叠加至各卡片原有参数。" else ""
+                if (scope == GlassParameterScope.ShadeCards) " Системный профиль: ${scope.defaults(currentTarget.dark)[currentTarget.index]}; смещение прибавляется к исходным параметрам каждой карточки." else ""
         },
         onDismissRequest = onDismissRequest,
     ) {
@@ -451,12 +451,12 @@ internal fun HeadsUpGlassParameterDialog(
                 value = draft,
                 onValueChange = { draft = it },
                 modifier = Modifier.fillMaxWidth(),
-                label = "数值",
+                label = "Значение",
                 singleLine = true,
             )
             if (parsedValue == null) {
                 Text(
-                    text = if (scope == GlassParameterScope.Unified) "请输入 ${definition.valueRange.start} 至 ${definition.valueRange.endInclusive} 的数字。" else "请输入有效的有限数字。",
+                    text = if (scope == GlassParameterScope.Unified) "Введите число от ${definition.valueRange.start} до ${definition.valueRange.endInclusive}." else "Введите корректное конечное число.",
                     color = MiuixTheme.colorScheme.error,
                     style = MiuixTheme.textStyles.footnote1,
                     modifier = Modifier.padding(horizontal = 4.dp, vertical = 8.dp),
@@ -466,7 +466,7 @@ internal fun HeadsUpGlassParameterDialog(
                 modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                TextButton("取消", onDismissRequest, modifier = Modifier.weight(1f))
+                TextButton("Отмена", onDismissRequest, modifier = Modifier.weight(1f))
                 Button(
                     onClick = {
                         source[currentTarget.index] = requireNotNull(parsedValue)
@@ -475,7 +475,7 @@ internal fun HeadsUpGlassParameterDialog(
                     modifier = Modifier.weight(1f),
                     enabled = parsedValue != null,
                     colors = ButtonDefaults.buttonColorsPrimary(),
-                ) { Text("保存") }
+                ) { Text("Сохранить") }
             }
         }
     }
