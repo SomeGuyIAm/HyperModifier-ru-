@@ -735,9 +735,9 @@ internal fun AmapSettingsPage(
             enabled = settings.amapFloatingNavigationEnabled,
         )
     }
-    SettingsSection(topLabel = "兼容性") {
+    SettingsSection(topLabel = "Совместимость") {
         SettingItem(
-            "当前实验版本",
+            "Текущая экспериментальная версия",
             "17.00.0.2005",
         )
     }
@@ -750,22 +750,22 @@ internal fun XiaomiCommunitySettingsPage(
     update: (ModifierSettings) -> Unit,
     onScroll: (Float) -> Unit,
 ) = SettingsScrollPage(padding, onScroll) {
-    SettingsSection(topLabel = "小米社区") {
+    SettingsSection(topLabel = "Xiaomi Community") {
         SettingsSwitchItem(
-            "柔光玻璃悬浮底栏",
+            "Плавающая панель с матовым стеклом",
             "",
             settings.xiaomiCommunityFloatingNavigationEnabled,
             { update(settings.copy(xiaomiCommunityFloatingNavigationEnabled = it)) },
         )
         SettingsSwitchItem(
-            "使用系统风格图标",
+            "Иконки в системном стиле",
             "",
             settings.xiaomiCommunityMiuixIconsEnabled,
             { update(settings.copy(xiaomiCommunityMiuixIconsEnabled = it)) },
             enabled = settings.xiaomiCommunityFloatingNavigationEnabled,
         )
         SettingsSwitchItem(
-            "使用单色图标",
+            "Монохромные иконки",
             "",
             settings.xiaomiCommunityMonochromeIconsEnabled,
             { update(settings.copy(xiaomiCommunityMonochromeIconsEnabled = it)) },
@@ -773,15 +773,15 @@ internal fun XiaomiCommunitySettingsPage(
                 !settings.xiaomiCommunityMiuixIconsEnabled,
         )
         SettingsSwitchItem(
-            "显示底栏角标",
+            "Показывать значки уведомлений на нижней панели",
             "",
             settings.xiaomiCommunityNavigationBadgesEnabled,
             { update(settings.copy(xiaomiCommunityNavigationBadgesEnabled = it)) },
             enabled = settings.xiaomiCommunityFloatingNavigationEnabled,
         )
     }
-    SettingsSection(topLabel = "兼容性") {
-        SettingItem("当前适配版本", "6.6.9")
+    SettingsSection(topLabel = "Совместимость") {
+        SettingItem("Поддерживаемая версия", "6.6.9")
     }
 }
 
@@ -794,28 +794,28 @@ internal fun SpotifySettingsPage(
 ) = SettingsScrollPage(padding, onScroll) {
     SettingsSection(topLabel = "Spotify") {
         SettingsSwitchItem(
-            "柔光玻璃悬浮底栏",
-            "悬浮 Tab 上方显示 Capsule 播放组件；修改后强停并重开 Spotify",
+            "Плавающая панель с матовым стеклом",
+            "Отображает мини-плеер в виде капсулы над плавающей панелью; после изменения принудительно остановите и перезапустите Spotify",
             settings.spotifyFloatingNavigationEnabled,
             { update(settings.copy(spotifyFloatingNavigationEnabled = it)) },
         )
         SettingsSwitchItem(
-            "系统媒体控制中显示收藏按钮",
-            "仅在内容支持收藏时显示；修改后重启 Spotify 和系统界面",
+            "Кнопка «Нравится» в системном медиаплеере",
+            "Отображается только для поддерживаемого контента; после изменения перезапустите Spotify и SystemUI",
             settings.spotifyFavoriteButtonEnabled,
             { update(settings.copy(spotifyFavoriteButtonEnabled = it)) },
         )
         SettingsSwitchItem(
-            "系统媒体控制中显示随机播放按钮",
-            "使用 Spotify 原生状态图标；修改后重启 Spotify 和系统界面",
+            "Кнопка перемешивания в системном медиаплеере",
+            "Использует стандартные иконки статуса Spotify; после изменения перезапустите Spotify и SystemUI",
             settings.spotifyShuffleButtonEnabled,
             { update(settings.copy(spotifyShuffleButtonEnabled = it)) },
         )
     }
-    SettingsSection(topLabel = "兼容性") {
+    SettingsSection(topLabel = "Совместимость") {
         SettingItem(
-            "当前适配版本",
-            "9.1.84.2231（布局适配待实机确认）",
+            "Поддерживаемая версия",
+            "9.1.84.2231 (адаптация макета требует проверки на устройстве)",
         )
     }
 }
@@ -828,21 +828,21 @@ internal fun DouyinSettingsPage(
     onScroll: (Float) -> Unit,
     lite: Boolean = false,
 ) = SettingsScrollPage(padding, onScroll) {
-    SettingsSection(topLabel = if (lite) "抖音极速版" else "抖音") {
+    SettingsSection(topLabel = if (lite) "Douyin Lite" else "Douyin") {
         if (!lite) SettingsSwitchItem(
-            "柔光玻璃悬浮底栏", "系统风格图标与独立发布按钮",
+            "Плавающая панель с матовым стеклом", "Иконки в системном стиле и отдельная кнопка публикации",
             settings.douyinFloatingNavigationEnabled,
             { update(settings.copy(douyinFloatingNavigationEnabled = it)) },
         )
         if (lite) SettingsSwitchItem(
-            "抖音极速版柔光玻璃悬浮底栏",
-            "复用抖音底栏渲染与切换动画",
+            "Плавающая панель с матовым стеклом для Douyin Lite",
+            "Использует отрисовку и анимации переключения из обычного Douyin",
             settings.douyinLiteFloatingNavigationEnabled,
             { update(settings.copy(douyinLiteFloatingNavigationEnabled = it)) },
         )
     }
-    SettingsSection(topLabel = "兼容性") {
-        SettingItem("当前适配版本", "抖音 40.7.0 / 极速版 40.4.0")
+    SettingsSection(topLabel = "Совместимость") {
+        SettingItem("Поддерживаемая версия", "Douyin 40.7.0 / Lite 40.4.0")
     }
 }
 
@@ -858,42 +858,42 @@ internal fun NioSettingsPage(
         settings.nioDiscoverTabVisible, settings.nioFriendsTabVisible, settings.nioCarTabVisible,
         settings.nioMallTabVisible, settings.nioMineTabVisible,
     ).count { it }
-    SettingsSection(topLabel = "蔚来汽车") {
+    SettingsSection(topLabel = "NIO") {
         SettingsSwitchItem(
-            "柔光玻璃悬浮底栏", "使用 APP 自带的选中与未选中图标",
+            "Плавающая панель с матовым стеклом", "Использовать встроенные в приложение иконки активных и неактивных вкладок",
             settings.nioFloatingNavigationEnabled,
             { update(settings.copy(nioFloatingNavigationEnabled = it)) },
         )
     }
-    SettingsSection(topLabel = "底栏页面") {
-        SettingItem("入口显隐", "即时生效，至少保留一个入口。")
+    SettingsSection(topLabel = "Страницы нижней панели") {
+        SettingItem("Отображение вкладок", "Применяется мгновенно; оставьте хотя бы одну вкладку.")
         SettingsSwitchItem(
-            "发现", "", settings.nioDiscoverTabVisible,
+            "Обзор", "", settings.nioDiscoverTabVisible,
             { update(settings.copy(nioDiscoverTabVisible = it)) },
             enabled = enabled && (!settings.nioDiscoverTabVisible || visibleCount > 1),
         )
         SettingsSwitchItem(
-            "朋友", "", settings.nioFriendsTabVisible,
+            "Друзья", "", settings.nioFriendsTabVisible,
             { update(settings.copy(nioFriendsTabVisible = it)) },
             enabled = enabled && (!settings.nioFriendsTabVisible || visibleCount > 1),
         )
         SettingsSwitchItem(
-            "爱车", "", settings.nioCarTabVisible,
+            "Автомобиль", "", settings.nioCarTabVisible,
             { update(settings.copy(nioCarTabVisible = it)) },
             enabled = enabled && (!settings.nioCarTabVisible || visibleCount > 1),
         )
         SettingsSwitchItem(
-            "惊喜", "", settings.nioMallTabVisible,
+            "Магазин", "", settings.nioMallTabVisible,
             { update(settings.copy(nioMallTabVisible = it)) },
             enabled = enabled && (!settings.nioMallTabVisible || visibleCount > 1),
         )
         SettingsSwitchItem(
-            "我的", "", settings.nioMineTabVisible,
+            "Профиль", "", settings.nioMineTabVisible,
             { update(settings.copy(nioMineTabVisible = it)) },
             enabled = enabled && (!settings.nioMineTabVisible || visibleCount > 1),
         )
     }
-    SettingsSection(topLabel = "兼容性") {
-        SettingItem("当前适配版本", "6.9.6（待实机验证）")
+    SettingsSection(topLabel = "Совместимость") {
+        SettingItem("Поддерживаемая версия", "6.9.6 (требует проверки на устройстве)")
     }
 }
