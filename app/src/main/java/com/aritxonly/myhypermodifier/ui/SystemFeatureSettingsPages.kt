@@ -472,28 +472,111 @@ import top.yukonga.miuix.kmp.preference.WindowDropdownPreference
             "不显示数字，充电与性能标识保留在框内",
             settings.statusBarSolidBatteryFrame,
             { update(settings.copy(statusBarSolidBatteryFrame = it)) },
+"Опускать уведомления на экране блокировки",
+            "Сдвигать ниже иконки сканера отпечатка пальца",
+            settings.sinkLockscreenNotificationsForFingerprint,
+            { update(settings.copy(sinkLockscreenNotificationsForFingerprint = it)) },
+        )
+    }
+    SettingsSection(topLabel = "Сканер отпечатка на экране блокировки") {
+        SettingsSwitchItem(
+            "Скрывать иконку отпечатка пальца",
+            "Разблокировка отпечатком сохраняется и не влияет на оплату или блокировку приложений",
+            settings.hideLockscreenFingerprintIcon,
+            { update(settings.copy(hideLockscreenFingerprintIcon = it)) },
+        )
+        SettingsSwitchItem(
+            "Показывать иконку отпечатка на AOD",
+            "",
+            settings.showLockscreenFingerprintIconOnAod,
+            { update(settings.copy(showLockscreenFingerprintIconOnAod = it)) },
+            enabled = settings.hideLockscreenFingerprintIcon,
+        )
+    }
+    SettingsSection(topLabel = "Экран ввода пароля") {
+        SettingsSwitchItem(
+            "Опускать экран пароля и переключаться со сканером отпечатка",
+            "Переключение между вводом пароля и отпечатком кнопкой снизу или свайпом",
+            settings.lowerLockscreenPasswordPage,
+            { update(settings.copy(lowerLockscreenPasswordPage = it)) },
+        )
+        SettingsSwitchItem(
+            "Матовое стекло для цифровых кнопок",
+            "",
+            settings.lockscreenPinKeySoftGlassEnabled,
+            { update(settings.copy(lockscreenPinKeySoftGlassEnabled = it)) },
+        )
+        SettingsSliderItemWithLabel(
+            label = "Дополнительный радиус кнопок",
+            value = settings.lockscreenPinKeyGlassExtraRadius,
+            valueRange = 0f..16f,
+            onValueChange = {
+                update(settings.copy(lockscreenPinKeyGlassExtraRadius = it))
+            },
+            steps = 15,
+            valueText = { "${it.toInt()} dp" },
+            enabled = settings.lockscreenPinKeySoftGlassEnabled,
+        )
+        SettingsSliderItemWithLabel(
+            label = "Вертикальный отступ между кнопками",
+            value = settings.lockscreenPinKeyGlassVerticalGap,
+            valueRange = 0f..32f,
+            onValueChange = {
+                update(settings.copy(lockscreenPinKeyGlassVerticalGap = it))
+            },
+            steps = 31,
+            valueText = { "${it.toInt()} dp" },
+            enabled = settings.lockscreenPinKeySoftGlassEnabled,
+        )
+    }
+}
+
+@Composable internal fun StatusBarSettingsPage(padding: PaddingValues, settings: ModifierSettings, update: (ModifierSettings) -> Unit, onScroll: (Float) -> Unit) = SettingsScrollPage(padding, onScroll) {
+    SettingsSection(topLabel = "Совместимость системных панелей") {
+        SettingsSwitchItem(
+            "Убрать полупрозрачную подложку системных панелей",
+            "Делает строку состояния и панель навигации полностью прозрачными в старых приложениях. Требуется область «Система Android» (System Framework) в LSPosed; после первой установки перезагрузите телефон.",
+            settings.systemBarCompatibilityScrimDisabled,
+            { update(settings.copy(systemBarCompatibilityScrimDisabled = it)) },
+            enabled = settings.moduleHooksEnabled,
+        )
+        SettingsSwitchItem(
+            "Убрать серую подложку строки состояния и индикатора жестов в альбомном режиме",
+            "Отключает 40% чёрное затемнение под строкой состояния и полосой жестов в горизонтальных приложениях; действует только в полупрозрачном режиме, Центр управления и экран блокировки не затрагиваются.",
+            settings.barScrimRemoved,
+            { update(settings.copy(barScrimRemoved = it)) },
+            enabled = settings.moduleHooksEnabled,
+        )
+    }
+
+    SettingsSection(topLabel = "Батарея в строке состояния") {
+        SettingsSwitchItem(
+            "Сплошной контур батареи без цифр",
+            "Не показывать проценты, значки зарядки и режима производительности остаются внутри контура",
+            settings.statusBarSolidBatteryFrame,
+            { update(settings.copy(statusBarSolidBatteryFrame = it)) },
         )
         BatteryIconScaleSetting(settings.statusBarBatteryIconScale) {
             update(settings.copy(statusBarBatteryIconScale = it))
         }
         SettingsSwitchItem(
-            "控制中心展开时显示电量",
-            "收起后自动隐藏",
+            "Показывать проценты заряда при открытии Центра управления",
+            "Автоматически скрывается при закрытии",
             settings.controlCenterShowBatteryPercent,
             { update(settings.copy(controlCenterShowBatteryPercent = it)) },
         )
         WindowDropdownPreference(
-            title = "控制中心电量位置",
+            title = "Положение процентов заряда в Центре управления",
             summary = when (
                 ControlCenterBatteryPercentPolicy.normalizePlacement(
                     settings.controlCenterBatteryPercentPlacement,
                 )
             ) {
                 ControlCenterBatteryPercentPolicy.PLACEMENT_INSIDE ->
-                    "数字显示在实心电池框内部"
-                else -> "数字显示在电池框右侧并垂直居中"
+                    "Цифры отображаются внутри сплошного значка батареи"
+                else -> "Цифры отображаются справа от значка батареи по центру"
             },
-            items = listOf("电池框外", "电池框内"),
+            items = listOf("Снаружи значка батареи", "Внутри значка батареи"),
             selectedIndex = ControlCenterBatteryPercentPolicy.normalizePlacement(
                 settings.controlCenterBatteryPercentPlacement,
             ),
