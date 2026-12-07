@@ -255,7 +255,7 @@ private data class MediaPreviewConstraintSpec(
     val parseError: String? = null,
 ) {
     val status: String
-        get() = parseError ?: "已映射卡片、封面、标题、进度条与操作区约束"
+        get() = parseError ?: "Привязаны ограничения карточки, обложки, заголовка, полосы прогресса и кнопок управления"
 
     companion object {
         fun fromXml(xml: String, defaultCardHeight: Float): MediaPreviewConstraintSpec {
@@ -303,7 +303,8 @@ private data class MediaPreviewConstraintSpec(
                         title["layout_constraintStart_toEndOf"].references("album_art"),
                 )
             } catch (_: Throwable) {
-                fallback.copy(parseError = "XML 尚未完整，当前显示安全回退布局")
+                fallback.copy(parseError = "XML ещё не завершён, отображается безопасный резервный макет")
+
             }
         }
 
