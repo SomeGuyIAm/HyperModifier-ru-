@@ -19,7 +19,7 @@ internal fun RefreshableSettingsContent(
         onRefresh = onRefresh,
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(top = padding.calculateTopPadding()),
-        refreshTexts = listOf("下拉刷新", "松开刷新", "正在刷新", "刷新结束"),
+        refreshTexts = listOf("Потяните для обновления", "Отпустите для обновления", "Обновление…", "Обновлено"),
         content = content,
     )
 }
