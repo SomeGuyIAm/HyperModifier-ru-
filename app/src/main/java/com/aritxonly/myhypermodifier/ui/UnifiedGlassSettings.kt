@@ -29,29 +29,29 @@ private fun UnifiedGlassSettings(settings: ModifierSettings, update: (ModifierSe
     var target by remember { mutableStateOf<HeadsUpGlassParameterTarget?>(null) }
     val scope = GlassParameterScope.Unified
     val indices = remember { UnifiedGlassPolicy.indices() }
-    SettingsSection(topLabel = "统一玻璃材质") {
+    SettingsSection(topLabel = "Единый стеклянный материал") {
         SettingsSwitchItem(
-            "统一光学参数",
-            "共用边缘、反射和折射参数",
+            "Единые оптические параметры",
+            "Общие настройки краёв, отражения и преломления",
             settings.unifiedGlassEnabled,
             { update(settings.copy(unifiedGlassEnabled = it)) },
             enabled = !settings.disableShadeGlassHooks,
         )
         NavigationSettingItem(
-            title = "从已有材质载入基准",
-            summary = "仅载入参数，不自动启用",
+            title = "Загрузить основу из существующего материала",
+            summary = "Загружает только параметры без автоматического включения",
             enabled = !settings.disableShadeGlassHooks,
             onClick = { selectingBase = true },
         )
         Text(
-            "仅支持原生 Glass。优先于单项设置，保留配色与不透明度；关闭恢复原参数。",
+            "Поддерживается только нативный Glass. Имеет приоритет над отдельными настройками, сохраняя цвета и прозрачность; при отключении возвращаются исходные параметры.",
             color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
             style = MiuixTheme.textStyles.footnote1,
             modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp),
         )
     }
     val values = scope.values(settings, false)
-    SettingsSection(topLabel = "光学参数") {
+    SettingsSection(topLabel = "Оптические параметры") {
         indices.forEach { index ->
             HeadsUpGlassSliderItem(
                 index = index,
@@ -70,18 +70,18 @@ private fun UnifiedGlassSettings(settings: ModifierSettings, update: (ModifierSe
     if (selectingBase) {
         DeadlinerMiuixDialog(
             show = true,
-            title = "选择基准材质",
-            summary = "替换当前光学参数，来源无需启用",
+            title = "Выбор базового материала",
+            summary = "Заменяет текущие оптические параметры; источник не обязательно должен быть активен",
             onDismissRequest = { selectingBase = false },
         ) {
             fun load(values: FloatArray) {
                 update(scope.setParameters(settings, false, values))
                 selectingBase = false
             }
-            NavigationSettingItem("通知卡片原生基准", "", onClick = { load(ShadeCardGlassPolicy.defaults()) })
-            NavigationSettingItem("通知 / 控制中心 · 已保存", "", onClick = { load(GlassParameterScope.ShadeCards.values(settings, false)) })
-            NavigationSettingItem("悬浮通知 · 已保存亮色", "", onClick = { load(GlassParameterScope.HeadsUp.values(settings, false)) })
-            NavigationSettingItem("悬浮通知 · 已保存暗色", "", onClick = { load(GlassParameterScope.HeadsUp.values(settings, true)) })
+            NavigationSettingItem("Системный профиль карточек уведомлений", "", onClick = { load(ShadeCardGlassPolicy.defaults()) })
+            NavigationSettingItem("Центр уведомлений / управления · Сохранённый", "", onClick = { load(GlassParameterScope.ShadeCards.values(settings, false)) })
+            NavigationSettingItem("Всплывающие уведомления · Сохранённый (светлый)", "", onClick = { load(GlassParameterScope.HeadsUp.values(settings, false)) })
+            NavigationSettingItem("Всплывающие уведомления · Сохранённый (тёмный)", "", onClick = { load(GlassParameterScope.HeadsUp.values(settings, true)) })
         }
     }
     HeadsUpGlassParameterDialog(
