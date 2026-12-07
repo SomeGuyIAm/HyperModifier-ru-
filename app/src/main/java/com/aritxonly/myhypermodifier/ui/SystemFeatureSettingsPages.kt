@@ -241,39 +241,39 @@ import top.yukonga.miuix.kmp.preference.WindowDropdownPreference
 @Composable internal fun DesktopSettingsPage(padding: PaddingValues, settings: ModifierSettings, update: (ModifierSettings) -> Unit, onOpenWidgetGlassApps: () -> Unit, onScroll: (Float) -> Unit) = SettingsScrollPage(padding, onScroll) {
     SettingsSection {
         WindowDropdownPreference(
-            title = "桌面状态栏图标颜色",
-            summary = "需系统界面作用域",
-            items = listOf("跟随系统", "浅色图标", "深色图标"),
+            title = "Цвет иконок строки состояния на рабочем столе",
+            summary = "Требуется область «Системный интерфейс» в LSPosed",
+            items = listOf("Как в системе", "Светлые иконки", "Тёмные иконки"),
             selectedIndex = DesktopStatusBarPolicy.normalize(settings.desktopStatusBarIconMode),
             onSelectedIndexChange = { update(settings.copy(desktopStatusBarIconMode = it)) },
             enabled = android.os.Build.VERSION.SDK_INT >= 36,
         )
         SettingsSwitchItem(
-            "4×7 布局保留桌面搜索",
-            "需桌面与系统界面作用域；重启两者后开启桌面搜索",
+            "Сохранять поиск на рабочем столе при сетке 4×7",
+            "Требуются области «Рабочий стол» и «Системный интерфейс» в LSPosed; после перезапуска обоих включите поиск в настройках рабочего стола",
             settings.desktopSearch4x7Enabled,
             { update(settings.copy(desktopSearch4x7Enabled = it)) },
             enabled = android.os.Build.VERSION.SDK_INT >= 36,
         )
         SettingsSwitchItem(
-            "24 小时制隐藏小时前导零",
-            "09:03 → 9:03；需系统桌面与系统界面作用域",
+            "Скрывать ведущий ноль в 24-часовом формате",
+            "09:03 → 9:03; требуются области «Рабочий стол» и «Системный интерфейс» в LSPosed",
             settings.hideDesktopClockLeadingZero,
             { update(settings.copy(hideDesktopClockLeadingZero = it)) },
             enabled = android.os.Build.VERSION.SDK_INT >= 36,
         )
         WindowDropdownPreference(
-            title = "桌面时钟材质（实验）",
-            summary = if (settings.desktopClockMaterial == 2) "尚未接通，保留系统效果"
-                else "仅经典时钟；无背景纹理时保留原样",
-            items = listOf("默认", "模糊", "柔光玻璃"),
+            title = "Материал часов рабочего стола (экспериментально)",
+            summary = if (settings.desktopClockMaterial == 2) "Пока не подключено, используется системный эффект"
+                else "Только для классических часов; без фоновой текстуры остаётся без изменений",
+            items = listOf("По умолчанию", "Размытие", "Матовое стекло"),
             selectedIndex = settings.desktopClockMaterial.let { if (it in 0..2) it else 0 },
             onSelectedIndexChange = { update(settings.copy(desktopClockMaterial = it)) },
             enabled = android.os.Build.VERSION.SDK_INT >= 36,
         )
         if (settings.desktopClockMaterial == 1) {
             SettingsSliderItemWithLabel(
-                label = "模糊半径",
+                label = "Радиус размытия",
                 value = settings.desktopClockBlurRadius.toFloat(),
                 valueRange = 2f..40f,
                 onValueChange = { update(settings.copy(desktopClockBlurRadius = kotlin.math.round(it).toInt().coerceIn(2, 40))) },
@@ -282,7 +282,7 @@ import top.yukonga.miuix.kmp.preference.WindowDropdownPreference
                 enabled = android.os.Build.VERSION.SDK_INT >= 36,
             )
             SettingsSliderItemWithLabel(
-                label = "文字显色强度",
+                label = "Насыщенность тонирования текста",
                 value = settings.desktopClockTintStrength.toFloat(),
                 valueRange = 0f..80f,
                 onValueChange = { update(settings.copy(desktopClockTintStrength = kotlin.math.round(it).toInt().coerceIn(0, 80))) },
@@ -292,64 +292,64 @@ import top.yukonga.miuix.kmp.preference.WindowDropdownPreference
             )
         }
     }
-    SettingsSection(topLabel = "安卓小组件") {
+    SettingsSection(topLabel = "Виджеты Android") {
         DesktopWidgetCompatibilitySetting(settings.androidWidgetStackEnabled || settings.androidWidgetGlassEnabled)
         SettingsSwitchItem(
-            "允许安卓小组件堆叠",
-            "需桌面与智能助理作用域；重启生效，关闭前移出堆叠",
+            "Разрешить стекирование виджетов Android",
+            "Требуются области «Рабочий стол» и «Лента виджетов» в LSPosed; вступает в силу после перезапуска (перед отключением разберите стеки)",
             settings.androidWidgetStackEnabled,
             { update(settings.copy(androidWidgetStackEnabled = it)) },
             enabled = android.os.Build.VERSION.SDK_INT >= 36,
         )
         SettingsSwitchItem(
-            "玻璃背景",
-            "需系统桌面及小组件应用作用域",
+            "Стеклянный фон",
+            "Требуются области «Рабочий стол» и приложений с виджетами в LSPosed",
             settings.androidWidgetGlassEnabled,
             { update(settings.copy(androidWidgetGlassEnabled = it)) },
             enabled = android.os.Build.VERSION.SDK_INT >= 36,
         )
         NavigationSettingItem(
-            title = "小组件材质",
-            summary = "按应用或桌面实例设置",
+            title = "Материал виджетов",
+            summary = "Настройка по приложениям или экземплярам на рабочем столе",
             onClick = onOpenWidgetGlassApps,
         )
     }
 }
 
 @Composable internal fun LockscreenSettingsPage(padding: PaddingValues, settings: ModifierSettings, update: (ModifierSettings) -> Unit, onOpenHyperMusicCover: () -> Unit, onScroll: (Float) -> Unit) = SettingsScrollPage(padding, onScroll) {
-    SettingsSection(topLabel = "锁屏时钟") {
+    SettingsSection(topLabel = "Часы на экране блокировки") {
         SettingsSwitchItem(
-            "24 小时制隐藏小时前导零",
-            "适用于 AllInOne 时钟，09:03 显示为 9:03；分钟仍保留两位",
+            "Скрывать ведущий ноль в 24-часовом формате",
+            "Для часов AllInOne: 09:03 отображается как 9:03 (минуты всегда двузначные)",
             settings.hideLockscreenClockLeadingZero,
             { update(settings.copy(hideLockscreenClockLeadingZero = it)) },
         )
         SettingsSwitchItem(
-            "24 小时制显示时钟冒号",
+            "Показывать двоеточие в 24-часовом формате",
             "",
             settings.forceLockscreenClockColon,
             { update(settings.copy(forceLockscreenClockColon = it)) },
         )
         SettingsSwitchItem(
-            "时钟渐进避让通知",
-            "适用于 AllInOne 时钟，保留音乐封面模式",
+            "Плавный сдвиг часов при появлении уведомлений",
+            "Для часов AllInOne, с сохранением режима музыкальной обложки",
             settings.progressiveLockscreenClockAvoidance,
             { update(settings.copy(progressiveLockscreenClockAvoidance = it)) },
             enabled = android.os.Build.VERSION.SDK_INT >= 34,
         )
     }
     SettingsSection {
-        NavigationSettingItem("HyperMusicCover 扩展", "", onClick = onOpenHyperMusicCover)
+        NavigationSettingItem("Расширение HyperMusicCover", "", onClick = onOpenHyperMusicCover)
     }
-    SettingsSection(topLabel = "息屏时钟") {
+    SettingsSection(topLabel = "Часы на AOD (активный экран)") {
         SettingsSwitchItem(
-            "自定义息屏时钟字重",
+            "Своя толщина шрифта часов на AOD",
             "",
             settings.aodClockWeightEnabled,
             { update(settings.copy(aodClockWeightEnabled = it)) },
         )
         SettingsSliderItemWithLabel(
-            label = "息屏时钟字重",
+            label = "Толщина шрифта часов на AOD",
             value = settings.aodClockWeight,
             valueRange = 100f..700f,
             onValueChange = { update(settings.copy(aodClockWeight = it)) },
@@ -358,27 +358,26 @@ import top.yukonga.miuix.kmp.preference.WindowDropdownPreference
             enabled = settings.aodClockWeightEnabled,
         )
     }
-    SettingsSection(topLabel = "锁屏快捷方式") {
+    SettingsSection(topLabel = "Ярлыки на экране блокировки") {
         SettingsSwitchItem(
-            "锁屏快捷方式柔光玻璃",
-            "54dp 外框保留原始图标大小，其他尺寸等比缩放",
+            "Матовое стекло для ярлыков экрана блокировки",
+            "При размере рамки 54 dp сохраняется исходный размер иконки, при других — пропорционально масштабируется",
             settings.lockscreenShortcutSoftGlassEnabled,
             { update(settings.copy(lockscreenShortcutSoftGlassEnabled = it)) },
         )
-        SettingsSliderItemWithLabel("玻璃直径", settings.lockscreenShortcutGlassSize, 32f..96f, { update(settings.copy(lockscreenShortcutGlassSize = it)) }, steps = 63, enabled = settings.lockscreenShortcutSoftGlassEnabled)
+        SettingsSliderItemWithLabel("Диаметр стеклянной подложки", settings.lockscreenShortcutGlassSize, 32f..96f, { update(settings.copy(lockscreenShortcutGlassSize = it)) }, steps = 63, enabled = settings.lockscreenShortcutSoftGlassEnabled)
     }
-    SettingsSection(topLabel = "锁屏通知") {
-        SettingsSwitchItem("自定义通知底部距离", "调整通知堆叠与滚动边界，受系统容器可用范围限制", settings.lockscreenNotificationBottomEnabled, { update(settings.copy(lockscreenNotificationBottomEnabled = it)) })
+    SettingsSection(topLabel = "Уведомления на экране блокировки") {
+        SettingsSwitchItem("Свой нижний отступ уведомлений", "Настраивает границы списка и прокрутки уведомлений (ограничено системным контейнером)", settings.lockscreenNotificationBottomEnabled, { update(settings.copy(lockscreenNotificationBottomEnabled = it)) })
         WindowDropdownPreference(
-            title = "底部距离基准",
-            summary = if (settings.lockscreenNotificationBottomAnchor == LockscreenBottomPolicy.SHORTCUTS && !settings.lockscreenShortcutSoftGlassEnabled) "快捷方式玻璃未开启，当前保留系统边界" else "",
-            items = listOf("屏幕底边", "快捷方式玻璃上沿"),
+            title = "Точка отсчёта нижнего отступа",
+            summary = if (settings.lockscreenNotificationBottomAnchor == LockscreenBottomPolicy.SHORTCUTS && !settings.lockscreenShortcutSoftGlassEnabled) "Матовое стекло ярлыков отключено, используется системная граница" else "",
+            items = listOf("Нижний край экрана", "Верхний край подложки ярлыков"),
             selectedIndex = LockscreenBottomPolicy.anchor(settings.lockscreenNotificationBottomAnchor),
             onSelectedIndexChange = { update(settings.copy(lockscreenNotificationBottomAnchor = it)) },
             enabled = settings.lockscreenNotificationBottomEnabled,
         )
-        SettingsSliderItemWithLabel("底部间距", settings.lockscreenNotificationBottomGap, 0f..480f, { update(settings.copy(lockscreenNotificationBottomGap = it)) }, steps = 95, enabled = settings.lockscreenNotificationBottomEnabled)
-
+        SettingsSliderItemWithLabel("Нижний отступ", settings.lockscreenNotificationBottomGap, 0f..480f, { update(settings.copy(lockscreenNotificationBottomGap = it)) }, steps = 95, enabled = settings.lockscreenNotificationBottomEnabled)
         NotificationWidthSettings(
             enabled = settings.lockscreenNotificationMaxWidthEnabled,
             mode = settings.lockscreenNotificationWidthMode,
