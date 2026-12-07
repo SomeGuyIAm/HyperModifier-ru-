@@ -130,10 +130,24 @@ internal fun GestureHandleSettingsPage(
                 bottom = padding.calculateBottomPadding() + 82.dp,
             ),
         ) {
-            item {
+                        item {
                 SettingsSection {
                     SettingsSwitchItem(
-                                      },
+                        "Включить модификацию индикатора жестов",
+                        "После отключения индикатором жестов управляет система, но пресеты и правила приложений ниже сохраняются.",
+                        settings.gestureHandleEnabled,
+                        { update(settings.copy(gestureHandleEnabled = it)) },
+                    )
+                }
+                SettingsSection {
+                    SettingItem(
+                        "Выбрать пресет", "",
+                        trailingContent = {
+                            Text(
+                                "Текущий: $currentPresetLabel",
+                                color = MiuixTheme.colorScheme.onSurfaceVariantActions,
+                            )
+                        },
                         onClick = {
                             focus.clearFocus()
                             keyboard?.hide()
