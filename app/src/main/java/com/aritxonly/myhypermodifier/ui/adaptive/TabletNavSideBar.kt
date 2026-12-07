@@ -89,7 +89,7 @@ internal fun TabletNavSideBar(
     val rowHeightPx = with(density) { 48.dp.toPx() }
     var draggedKey by remember { mutableStateOf<String?>(null) }
     var listHeightPx by remember { mutableIntStateOf(0) }
-    val navigationLabel = "切换导航布局"
+    val navigationLabel = "Переключить макет навигации"
     Box(modifier.fillMaxSize()) {
         if (isPortrait) {
             AnimatedVisibility(visible = expanded, enter = fadeIn(), exit = fadeOut()) {
