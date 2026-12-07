@@ -7,13 +7,11 @@ import androidx.compose.runtime.Composable
 internal fun SocialNavigationSettingsPage(
     padding: PaddingValues,
     settings: ModifierSettings,
-    update: (ModifierSettings) -> Unit,
+        update: (ModifierSettings) -> Unit,
     onScroll: (Float) -> Unit,
     onlyPackage: String? = null,
 ) = SettingsScrollPage(padding, onScroll) {
-    if (onlyPackage == null || onlyPackage == ModuleScopePackage.WECHAT) SettingsSection(topLabel = "微信") {
-        SettingsSwitchItem(
-            if (onlyPackage == null || onlyPackage == ModuleScopePackage.WECHAT) SettingsSection(topLabel = "WeChat") {
+    if (onlyPackage == null || onlyPackage == ModuleScopePackage.WECHAT) SettingsSection(topLabel = "WeChat") {
         SettingsSwitchItem(
             "Плавающая панель с матовым стеклом",
             "Сохранить стандартные названия вкладок WeChat, навигацию и счётчики непрочитанного",
