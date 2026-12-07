@@ -1234,13 +1234,13 @@ internal fun RestartScopeDialogContent(
         },
     )
     SettingItem(
-        "QQ音乐", "",
+        "QQ Music", "",
         enabled = editable && !restartSystem,
         trailingContent = { DeadlinerCheckbox(restartQQMusic, onQQMusicChange, enabled = editable && !restartSystem) },
     )
     SettingItem(
-        "电商应用",
-        "拼多多、淘宝、京东、闲鱼、抖音商城、菜鸟",
+        "Магазины и сервисы",
+        "Pinduoduo, Taobao, JD.com, Xianyu, Douyin Mall, Cainiao",
         enabled = editable && !restartSystem,
         onClick = {
             if (editable && !restartSystem) {
@@ -1256,13 +1256,13 @@ internal fun RestartScopeDialogContent(
         },
     )
     SettingItem(
-        "哔哩哔哩",
+        "Bilibili",
         "",
         enabled = editable && !restartSystem,
         trailingContent = { DeadlinerCheckbox(restartBilibili, onBilibiliChange, enabled = editable && !restartSystem) },
     )
     SettingItem(
-        "小米社区",
+        "Xiaomi Community",
         "",
         enabled = editable && !restartSystem,
         trailingContent = {
@@ -1275,8 +1275,8 @@ internal fun RestartScopeDialogContent(
     )
     SettingsSectionDivider()
     SettingItem(
-        "重启系统",
-        "完整重启设备",
+        "Перезагрузить систему",
+        "Полная перезагрузка устройства",
         enabled = editable,
         trailingContent = { DeadlinerCheckbox(restartSystem, onSystemChange, enabled = editable) },
     )
@@ -1284,13 +1284,13 @@ internal fun RestartScopeDialogContent(
 
 @Composable private fun DialogActions(state: ScopeRestartState, onDismiss: () -> Unit, onConfirm: () -> Unit) = Row(Modifier.fillMaxWidth().padding(top = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
     if (state == ScopeRestartState.Ready) {
-        TextButton("取消", onDismiss, modifier = Modifier.weight(1f))
-        Button(onConfirm, modifier = Modifier.weight(1f), colors = ButtonDefaults.buttonColorsPrimary()) { Text("立即重启") }
+        TextButton("Отмена", onDismiss, modifier = Modifier.weight(1f))
+        Button(onConfirm, modifier = Modifier.weight(1f), colors = ButtonDefaults.buttonColorsPrimary()) { Text("Перезапустить") }
     } else {
-        TextButton("关闭", onDismiss, modifier = Modifier.fillMaxWidth(), enabled = state != ScopeRestartState.Restarting)
+        TextButton("Закрыть", onDismiss, modifier = Modifier.fillMaxWidth(), enabled = state != ScopeRestartState.Restarting)
     }
 }
-internal fun restartSummary(state: ScopeRestartState) = when (state) { ScopeRestartState.Ready -> "选择要重新启动的界面或应用。"; ScopeRestartState.Restarting -> "正在重启…"; ScopeRestartState.Succeeded -> "重启完成。"; ScopeRestartState.Failed -> "重启失败，请检查授权。" }
+internal fun restartSummary(state: ScopeRestartState) = when (state) { ScopeRestartState.Ready -> "Выберите интерфейс или приложения для перезапуска."; ScopeRestartState.Restarting -> "Перезапуск…"; ScopeRestartState.Succeeded -> "Перезапуск завершён."; ScopeRestartState.Failed -> "Ошибка перезапуска, проверьте права Root." }
 internal fun restartSelectedScope(
     systemUi: Boolean,
     plugin: Boolean,
