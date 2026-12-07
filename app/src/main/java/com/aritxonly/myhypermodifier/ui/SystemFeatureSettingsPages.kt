@@ -108,10 +108,10 @@ import androidx.core.graphics.ColorUtils
 import top.yukonga.miuix.kmp.preference.WindowDropdownPreference
 
 @Composable internal fun MediaSettingsPage(padding: PaddingValues, settings: ModifierSettings, update: (ModifierSettings) -> Unit, onOpenConstraintEditor: (String) -> Unit, onScroll: (Float) -> Unit) = SettingsScrollPage(padding, onScroll) {
-    SettingsSection(topLabel = "修改开关") {
+    SettingsSection(topLabel = "Переключатель модификаций") {
         SettingsSwitchItem(
-            "停用媒体与超级岛修改",
-            "保留系统效果，重启系统界面生效；白名单需同时重启小米服务框架",
+            "Отключить изменения медиаплеера и Super Island",
+            "Сохраняет системные эффекты, вступает в силу после перезапуска SystemUI; для белого списка также требуется перезапуск Xiaomi Service Framework",
             settings.disableMediaIslandHooks,
             { update(settings.copy(disableMediaIslandHooks = it)) },
         )
@@ -120,17 +120,17 @@ import top.yukonga.miuix.kmp.preference.WindowDropdownPreference
     val context = LocalContext.current
     listOf(false, true).forEach { island ->
         val selectedPreset = MediaLayoutPresets.selected(settings, island)
-        SettingsSection(topLabel = if (island) "超级岛布局预设" else "媒体通知布局预设") {
+        SettingsSection(topLabel = if (island) "Пресет макета Super Island" else "Пресет макета медиа-уведомлений") {
             Text(
-                if (island) "独立控制超级岛媒体，标准布局保留五个动作槽。"
-                else "用于锁屏和通知中心；大封面使用三键布局，息屏时恢复系统紧凑排版。",
+                if (island) "Независимое управление медиаплеером Super Island; стандартный макет сохраняет 5 слотов действий."
+                else "Для экрана блокировки и Центра уведомлений; крупная обложка использует 3 кнопки, а на AOD возвращается компактный системный вид.",
                 color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                 modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp),
             )
             MediaLayoutPresets.all.forEach { preset ->
                 NavigationSettingItem(
                     title = MediaLayoutPresets.label(preset),
-                    summary = "${settingNumber(MediaLayoutPresets.height(settings, preset, island))} dp · 点击编辑布局",
+                    summary = "${settingNumber(MediaLayoutPresets.height(settings, preset, island))} dp · Нажмите для редактирования макета",
                     onClick = { onOpenConstraintEditor(preset) },
                     leadingContent = {
                         DeadlinerCheckbox(
@@ -141,7 +141,7 @@ import top.yukonga.miuix.kmp.preference.WindowDropdownPreference
                 )
             }
             SettingsSliderItemWithLabel(
-                "${MediaLayoutPresets.label(selectedPreset)}高度",
+                "Высота (${MediaLayoutPresets.label(selectedPreset)})",
                 MediaLayoutPresets.height(settings, selectedPreset, island),
                 80f..240f,
                 { update(MediaLayoutPresets.withHeight(
@@ -150,24 +150,24 @@ import top.yukonga.miuix.kmp.preference.WindowDropdownPreference
             )
         }
     }
-    SettingsSection(topLabel = "锁屏媒体") {
-        SettingsSwitchItem("媒体通知底部浮光", "复用超级岛原生光效；播放且可见时运行，息屏时停止",
+    SettingsSection(topLabel = "Медиаплеер на экране блокировки") {
+        SettingsSwitchItem("Свечение снизу медиа-уведомления", "Использует встроенный световой эффект Super Island; работает во время воспроизведения на включённом экране, отключается на AOD",
             settings.mediaNotificationGlowEnabled, { update(settings.copy(mediaNotificationGlowEnabled = it)) })
-        SettingsSliderItemWithLabel("息屏收起高度", settings.collapsedHeight, 80f..160f, { update(settings.copy(collapsedHeight = it)) }, steps = 19, enabled = settings.mediaEnabled)
-        SettingsSliderItemWithLabel("息屏常显高度", settings.fullAodHeight, 56f..120f, { update(settings.copy(fullAodHeight = it)) }, steps = 15, enabled = settings.mediaEnabled)
-        SettingsSwitchItem("息屏时隐藏操作按钮", "", settings.hideAodActions, { update(settings.copy(hideAodActions = it)) })
-        SettingsSwitchItem("息屏时隐藏设备切换", "", settings.hideAodSeamless, { update(settings.copy(hideAodSeamless = it)) })
+        SettingsSliderItemWithLabel("Высота в свёрнутом виде", settings.collapsedHeight, 80f..160f, { update(settings.copy(collapsedHeight = it)) }, steps = 19, enabled = settings.mediaEnabled)
+        SettingsSliderItemWithLabel("Высота на AOD (активный экран)", settings.fullAodHeight, 56f..120f, { update(settings.copy(fullAodHeight = it)) }, steps = 15, enabled = settings.mediaEnabled)
+        SettingsSwitchItem("Скрывать кнопки управления на AOD", "", settings.hideAodActions, { update(settings.copy(hideAodActions = it)) })
+        SettingsSwitchItem("Скрывать кнопку смены устройства на AOD", "", settings.hideAodSeamless, { update(settings.copy(hideAodSeamless = it)) })
     }
-    SettingsSection(topLabel = "超级岛背景") {
+    SettingsSection(topLabel = "Фон Super Island") {
         SettingsSwitchItem(
-            "自定义展开背景",
-            "包含下拉小窗",
+            "Свой фон при раскрытии",
+            "Включая выпадающее мини-окно",
             settings.dynamicIslandOpacityEnabled,
             { update(settings.copy(dynamicIslandOpacityEnabled = it)) },
             enabled = !settings.disableShadeGlassHooks,
         )
         SettingsSliderItemWithLabel(
-            label = "展开背景不透明度",
+            label = "Непрозрачность фона при раскрытии",
             value = settings.dynamicIslandExpandedOpacity,
             valueRange = 0f..100f,
             onValueChange = { update(settings.copy(dynamicIslandExpandedOpacity = it)) },
@@ -176,14 +176,14 @@ import top.yukonga.miuix.kmp.preference.WindowDropdownPreference
             valueText = { "${it.toInt()}%" },
         )
         SettingsSwitchItem(
-            "自定义通知背景",
-            "通知中心、锁屏与息屏生效",
+            "Свой фон уведомлений",
+            "Действует в Центре уведомлений, на экране блокировки и AOD",
             settings.dynamicIslandNotificationOpacityEnabled,
             { update(settings.copy(dynamicIslandNotificationOpacityEnabled = it)) },
             enabled = !settings.disableShadeGlassHooks,
         )
         SettingsSliderItemWithLabel(
-            label = "通知背景不透明度",
+            label = "Непрозрачность фона уведомлений",
             value = settings.dynamicIslandNotificationOpacity,
             valueRange = 0f..100f,
             onValueChange = { update(settings.copy(dynamicIslandNotificationOpacity = it)) },
@@ -192,42 +192,42 @@ import top.yukonga.miuix.kmp.preference.WindowDropdownPreference
             valueText = { "${it.toInt()}%" },
         )
         if (settings.disableShadeGlassHooks) Text(
-            "玻璃材质修改已停用，可在通知/控制中心开启。",
+            "Модификация стеклянного материала отключена; её можно включить в разделе Уведомления / Центр управления.",
             color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
             style = MiuixTheme.textStyles.footnote1,
             modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp),
         )
     }
-    SettingsSection(topLabel = "超级岛媒体") {
+    SettingsSection(topLabel = "Медиаплеер Super Island") {
         SettingsSwitchItem(
-            "进度条光效",
-            "普通媒体组件也使用超级岛的进度条样式",
+            "Световой эффект полосы прогресса",
+            "Применять стиль полосы прогресса Super Island и к обычным медиа-виджетам",
             settings.islandProgressBar,
             { update(settings.copy(islandProgressBar = it)) },
             enabled = settings.islandEnabled,
         )
     }
-    SettingsSection(topLabel = "超级岛") {
+    SettingsSection(topLabel = "Super Island") {
         SettingsSwitchItem(
-            "关闭超级岛白名单",
-            "需系统界面与小米服务框架作用域，首次启用后重启手机",
+            "Отключить белый список Super Island",
+            "Требуются области «Системный интерфейс» и «Сервисы Xiaomi» (XMSF) в LSPosed; после первого включения перезагрузите телефон",
             settings.superIslandWhitelistDisabled,
             { update(settings.copy(superIslandWhitelistDisabled = it)) },
         )
         SettingsSwitchItem(
-            "隐藏下拉横条",
+            "Скрыть нижнюю полосу-индикатор",
             "",
             settings.superIslandHidePullBar,
             { update(settings.copy(superIslandHidePullBar = it)) },
         )
         SettingsSwitchItem(
-            "自定义内容底边距",
+            "Свой нижний отступ содержимого",
             "",
             settings.superIslandContentBottomMarginEnabled,
             { update(settings.copy(superIslandContentBottomMarginEnabled = it)) },
         )
         SettingsSliderItemWithLabel(
-            "内容底边距",
+            "Нижний отступ содержимого",
             settings.superIslandContentBottomMarginDp,
             0f..48f,
             { update(settings.copy(superIslandContentBottomMarginDp = it)) },
