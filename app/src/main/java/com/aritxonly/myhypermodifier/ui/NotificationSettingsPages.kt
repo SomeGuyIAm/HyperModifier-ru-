@@ -509,11 +509,11 @@ internal fun HeadsUpGlassPresetDialog(
 
     DeadlinerMiuixDialog(
         show = true,
-        title = if (isImport) "导入 JSON 预设" else "导出 JSON 预设",
+        title = if (isImport) "Импорт пресета JSON" else "Экспорт пресета JSON",
         summary = if (isImport) {
-            if (scope == GlassParameterScope.ShadeCards) "导入共用材质参数，启用自定义效果；不更改全局模糊。旧版亮暗预设采用亮色参数。" else "导入会覆盖亮色与暗色的设置，并启用自定义效果。"
+            if (scope == GlassParameterScope.ShadeCards) "Импортировать общие параметры материала и включить пользовательский эффект; глобальное размытие не изменяется. Для старых пресетов со светлой/тёмной темой используются светлые параметры." else "Импорт перезапишет настройки для светлой и тёмной тем и включит пользовательский эффект."
         } else {
-            if (scope == GlassParameterScope.ShadeCards) "复制共用材质参数，亮暗模式使用同一套；全局模糊单独管理。" else "复制已保存的亮色与暗色参数，供备份或在其他设备导入。"
+            if (scope == GlassParameterScope.ShadeCards) "Скопировать общие параметры материала (единые для светлой и тёмной тем); глобальное размытие настраивается отдельно." else "Скопировать сохранённые параметры для светлой и тёмной тем для резервного копирования или переноса на другое устройство."
         },
         onDismissRequest = onDismissRequest,
     ) {
@@ -529,7 +529,7 @@ internal fun HeadsUpGlassPresetDialog(
             )
             if (isImport && json.isNotBlank() && imported == null) {
                 Text(
-                    if (scope == GlassParameterScope.ShadeCards) "JSON 格式无效，或参数数量/模糊设置不符合范围。" else "JSON 格式无效，或亮色 / 暗色参数不是 42 个有限数字。",
+                    if (scope == GlassParameterScope.ShadeCards) "Неверный формат JSON или количество параметров / настройки размытия выходят за пределы." else "Неверный формат JSON или параметры светлой / тёмной темы не содержат 42 конечных числа.",
                     color = MaterialTheme.colorScheme.error,
                     style = MiuixTheme.textStyles.footnote1,
                     modifier = Modifier.padding(horizontal = 4.dp, vertical = 8.dp),
@@ -539,7 +539,7 @@ internal fun HeadsUpGlassPresetDialog(
                 modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                TextButton("取消", onDismissRequest, modifier = Modifier.weight(1f))
+                TextButton("Отмена", onDismissRequest, modifier = Modifier.weight(1f))
                 if (isImport) {
                     Button(
                         onClick = {
@@ -549,7 +549,7 @@ internal fun HeadsUpGlassPresetDialog(
                         modifier = Modifier.weight(1f),
                         enabled = imported != null,
                         colors = ButtonDefaults.buttonColorsPrimary(),
-                    ) { Text("导入并启用") }
+                    ) { Text("Импортировать и включить") }
                 } else {
                     Button(
                         onClick = {
@@ -558,7 +558,7 @@ internal fun HeadsUpGlassPresetDialog(
                         },
                         modifier = Modifier.weight(1f),
                         colors = ButtonDefaults.buttonColorsPrimary(),
-                    ) { Text("复制 JSON") }
+                    ) { Text("Копировать JSON") }
                 }
             }
         }
@@ -572,22 +572,22 @@ internal fun XiaomiHealthSettingsPage(
     update: (ModifierSettings) -> Unit,
     onScroll: (Float) -> Unit,
 ) = SettingsScrollPage(padding, onScroll) {
-    SettingsSection(topLabel = "小米运动健康") {
+    SettingsSection(topLabel = "Mi Fitness (Xiaomi Health)") {
         SettingsSwitchItem(
-            "柔光玻璃悬浮底栏",
+            "Плавающая панель с матовым стеклом",
             "",
             settings.xiaomiHealthFloatingNavigationEnabled,
             { update(settings.copy(xiaomiHealthFloatingNavigationEnabled = it)) },
         )
         SettingsSwitchItem(
-            "使用系统风格图标",
+            "Иконки в системном стиле",
             "",
             settings.xiaomiHealthMiuixIconsEnabled,
             { update(settings.copy(xiaomiHealthMiuixIconsEnabled = it)) },
             enabled = settings.xiaomiHealthFloatingNavigationEnabled,
         )
         SettingsSwitchItem(
-            "使用单色图标",
+            "Монохромные иконки",
             "",
             settings.xiaomiHealthMonochromeIconsEnabled,
             { update(settings.copy(xiaomiHealthMonochromeIconsEnabled = it)) },
@@ -595,9 +595,9 @@ internal fun XiaomiHealthSettingsPage(
                 !settings.xiaomiHealthMiuixIconsEnabled,
         )
     }
-    SettingsSection(topLabel = "兼容性") {
+    SettingsSection(topLabel = "Совместимость") {
         SettingItem(
-            "当前适配版本",
+            "Поддерживаемая версия",
             "3.59.1",
         )
     }
@@ -610,22 +610,22 @@ internal fun MarketSettingsPage(
     update: (ModifierSettings) -> Unit,
     onScroll: (Float) -> Unit,
 ) = SettingsScrollPage(padding, onScroll) {
-    SettingsSection(topLabel = "应用商店 · 已有官方底栏方案") {
+    SettingsSection(topLabel = "GetApps · Есть официальная нижняя панель") {
         SettingsSwitchItem(
-            "柔光玻璃悬浮底栏",
-            "默认关闭，首次开启后重启应用商店",
+            "Плавающая панель с матовым стеклом",
+            "Отключено по умолчанию; после первого включения перезапустите GetApps",
             settings.marketFloatingNavigationEnabled,
             { update(settings.copy(marketFloatingNavigationEnabled = it)) },
         )
         SettingsSwitchItem(
-            "使用系统风格图标",
+            "Иконки в системном стиле",
             "",
             settings.marketMiuixIconsEnabled,
             { update(settings.copy(marketMiuixIconsEnabled = it)) },
             enabled = settings.marketFloatingNavigationEnabled,
         )
         SettingsSwitchItem(
-            "使用单色图标",
+            "Монохромные иконки",
             "",
             settings.marketMonochromeIconsEnabled,
             { update(settings.copy(marketMonochromeIconsEnabled = it)) },
@@ -633,30 +633,30 @@ internal fun MarketSettingsPage(
                 !settings.marketMiuixIconsEnabled,
         )
         SettingsSwitchItem(
-            "隐藏“游戏” Tab",
+            "Скрыть вкладку «Игры»",
             "",
             settings.marketHideGamesTab,
             { update(settings.copy(marketHideGamesTab = it)) },
             enabled = settings.marketFloatingNavigationEnabled,
         )
         SettingsSwitchItem(
-            "隐藏“榜单” Tab",
+            "Скрыть вкладку «Топы»",
             "",
             settings.marketHideRankingsTab,
             { update(settings.copy(marketHideRankingsTab = it)) },
             enabled = settings.marketFloatingNavigationEnabled,
         )
         SettingsSwitchItem(
-            "隐藏“我的” Tab",
+            "Скрыть вкладку «Профиль»",
             "",
             settings.marketHideProfileTab,
             { update(settings.copy(marketHideProfileTab = it)) },
             enabled = settings.marketFloatingNavigationEnabled,
         )
     }
-    SettingsSection(topLabel = "兼容性") {
+    SettingsSection(topLabel = "Совместимость") {
         SettingItem(
-            "当前适配版本",
+            "Поддерживаемая версия",
             "4.125.11",
         )
     }
@@ -669,31 +669,31 @@ internal fun MiHomeSettingsPage(
     update: (ModifierSettings) -> Unit,
     onScroll: (Float) -> Unit,
 ) = SettingsScrollPage(padding, onScroll) {
-    SettingsSection(topLabel = "米家") {
+    SettingsSection(topLabel = "Mi Home") {
         SettingsSwitchItem(
-            "柔光玻璃悬浮底栏",
+            "Плавающая панель с матовым стеклом",
             "",
             settings.miHomeFloatingNavigationEnabled,
             { update(settings.copy(miHomeFloatingNavigationEnabled = it)) },
         )
         SettingsSwitchItem(
-            "使用系统风格图标",
+            "Иконки в системном стиле",
             "",
             settings.miHomeMiuixIconsEnabled,
             { update(settings.copy(miHomeMiuixIconsEnabled = it)) },
             enabled = settings.miHomeFloatingNavigationEnabled,
         )
         SettingsSwitchItem(
-            "显示底栏角标",
+            "Показывать значки уведомлений на нижней панели",
             "",
             settings.miHomeNavigationBadgesEnabled,
             { update(settings.copy(miHomeNavigationBadgesEnabled = it)) },
             enabled = settings.miHomeFloatingNavigationEnabled,
         )
     }
-    SettingsSection(topLabel = "兼容性") {
+    SettingsSection(topLabel = "Совместимость") {
         SettingItem(
-            "当前适配版本",
+            "Поддерживаемая версия",
             "11.8.605",
         )
     }
@@ -706,30 +706,30 @@ internal fun AmapSettingsPage(
     update: (ModifierSettings) -> Unit,
     onScroll: (Float) -> Unit,
 ) = SettingsScrollPage(padding, onScroll) {
-    SettingsSection(topLabel = "高德地图") {
+    SettingsSection(topLabel = "Amap (Карты Gaode)") {
         SettingsSwitchItem(
-            "柔光玻璃悬浮底栏",
+            "Плавающая панель с матовым стеклом",
             "",
             settings.amapFloatingNavigationEnabled,
             { update(settings.copy(amapFloatingNavigationEnabled = it)) },
         )
         SettingsSwitchItem(
-            "使用系统风格图标",
+            "Иконки в системном стиле",
             "",
             settings.amapMiuixIconsEnabled,
             { update(settings.copy(amapMiuixIconsEnabled = it)) },
             enabled = settings.amapFloatingNavigationEnabled,
         )
         SettingsSwitchItem(
-            "使用单色图标",
+            "Монохромные иконки",
             "",
             settings.amapMonochromeIconsEnabled,
             { update(settings.copy(amapMonochromeIconsEnabled = it)) },
             enabled = settings.amapFloatingNavigationEnabled && !settings.amapMiuixIconsEnabled,
         )
         SettingsSwitchItem(
-            "隐藏“长按说话”按钮",
-            "“消息”入口不受影响",
+            "Скрыть кнопку «Удерживайте для речи»",
+            "Вкладка «Сообщения» остаётся без изменений",
             settings.amapHideLongPressVoiceTabEnabled,
             { update(settings.copy(amapHideLongPressVoiceTabEnabled = it)) },
             enabled = settings.amapFloatingNavigationEnabled,
