@@ -695,7 +695,7 @@ internal fun MediaConstraintSetSettingsPage(padding: PaddingValues, settings: Mo
         mutableStateOf(islandSaved.ifBlank { islandTemplate })
     }
     Text(
-        "正在编辑：${MediaLayoutPresets.label(preset)}。保存只修改这个预设；勾选该预设后才会生效。两种表面分别选择预设和高度。",
+        "Редактирование: ${MediaLayoutPresets.label(preset)}. Сохранение изменит только этот пресет; изменения вступят в силу после выбора этого пресета. Пресет и высота выбираются раздельно для каждого режима.",
         color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
         modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp),
     )
@@ -705,8 +705,8 @@ internal fun MediaConstraintSetSettingsPage(padding: PaddingValues, settings: Mo
         notificationRadius = if (settings.notificationsEnabled) settings.notificationRadius else 28f,
         modifier = Modifier.padding(vertical = 8.dp),
     )
-    SettingsSection(topLabel = "媒体通知布局 XML") {
-        Text("支持 Constraint / android:layout_* / app:layout_constraint* 属性。未写出的属性保持系统原值。", color = MiuixTheme.colorScheme.onSurfaceVariantSummary, modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp))
+    SettingsSection(topLabel = "XML макета медиа-уведомления") {
+        Text("Поддерживаются атрибуты Constraint / android:layout_* / app:layout_constraint*. Неуказанные атрибуты сохраняют системные значения.", color = MiuixTheme.colorScheme.onSurfaceVariantSummary, modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp))
         TextField(
             value = xml,
             onValueChange = { xml = it },
@@ -721,7 +721,7 @@ internal fun MediaConstraintSetSettingsPage(padding: PaddingValues, settings: Mo
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         TextButton(
-            "恢复该预设",
+            "Сбросить пресет",
             {
                 xml = normalTemplate
                 update(MediaLayoutPresets.withXml(settings, preset, island = false,
@@ -734,7 +734,7 @@ internal fun MediaConstraintSetSettingsPage(padding: PaddingValues, settings: Mo
                 if (bundledNormal.isNotBlank() && xml == normalTemplate) "" else xml)) },
             modifier = Modifier.weight(1f),
             colors = ButtonDefaults.buttonColorsPrimary(),
-        ) { Text("保存 XML") }
+        ) { Text("Сохранить XML") }
     }
     MediaConstraintSetPreview(
         xml = islandXml,
@@ -742,9 +742,9 @@ internal fun MediaConstraintSetSettingsPage(padding: PaddingValues, settings: Mo
         notificationRadius = if (settings.notificationsEnabled) settings.notificationRadius else 28f,
         modifier = Modifier.padding(vertical = 8.dp),
     )
-    SettingsSection(topLabel = "超级岛媒体布局") {
+    SettingsSection(topLabel = "Макет медиаплеера Super Island") {
         Text(
-            "对应 miui_media_session_island_normal。背景 ID 为 @id/media_bg_view；最终高度以预设高度为准。",
+            "Соответствует miui_media_session_island_normal. ID фона: @id/media_bg_view; итоговая высота определяется высотой выбранного пресета.",
             color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
             modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp),
         )
@@ -762,7 +762,7 @@ internal fun MediaConstraintSetSettingsPage(padding: PaddingValues, settings: Mo
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         TextButton(
-            "恢复该预设",
+            "Сбросить пресет",
             {
                 islandXml = islandTemplate
                 update(MediaLayoutPresets.withXml(settings, preset, island = true,
@@ -775,7 +775,7 @@ internal fun MediaConstraintSetSettingsPage(padding: PaddingValues, settings: Mo
                 if (bundledIsland.isNotBlank() && islandXml == islandTemplate) "" else islandXml)) },
             modifier = Modifier.weight(1f),
             colors = ButtonDefaults.buttonColorsPrimary(),
-        ) { Text("保存 XML") }
+        ) { Text("Сохранить XML") }
     }
 }
 
