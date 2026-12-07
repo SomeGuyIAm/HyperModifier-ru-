@@ -826,19 +826,19 @@ internal fun AboutSettingsPage(padding: PaddingValues, settings: ModifierSetting
         lastApiTapAt = now
         if (apiTapCount >= 5) {
             powerAnalysisVisible = true
-            Toast.makeText(context, "性能分析已显示", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, "Анализ энергопотребления отображён", Toast.LENGTH_SHORT).show()
         }
     }
     val progress by remember(scroll) { derivedStateOf { (scroll.value / 320f).coerceIn(0f, 1f) } }
     LaunchedEffect(progress) { onScroll(progress) }
     val information: @Composable () -> Unit = {
             AboutAppHeader(checkForUpdate, checkingForUpdate, compact = wide)
-            SettingsSection(topLabel = "关于与致谢", containerAlpha = 0.5f + progress * 0.5f) {
+            SettingsSection(topLabel = "Авторы и благодарности", containerAlpha = 0.5f + progress * 0.5f) {
                 AuthorRow("AritxOnly", "authors/aritxonly.jpg", "https://github.com/AritxOnly")
                 AuthorRow("TerryMiFan", "authors/terrymifan.jpg", "https://github.com/TerryMifan0406")
             }
             SettingsSection(containerAlpha = 0.5f + progress * 0.5f) {
-                SettingItem("HyperBlackScreen", "功能参考与适配贡献 · 酷安@不愧是小睦")
+                SettingItem("HyperBlackScreen", "Референс функций и помощь с адаптацией · CoolApk @不愧是小睦")
             }
     }
     val moduleContent: @Composable () -> Unit = {
@@ -847,11 +847,11 @@ internal fun AboutSettingsPage(padding: PaddingValues, settings: ModifierSetting
             }
             ScopeStatusSection(settings, containerAlpha = 0.5f + progress * 0.5f)
             if (powerAnalysisVisible) PowerAnalysisSection(containerAlpha = 0.5f + progress * 0.5f)
-            SettingsSection(topLabel = "使用的库", containerAlpha = 0.5f + progress * 0.5f) {
-                SettingItem("LSPosed API", "模块运行时 API 102", onClick = ::onApiTap)
-                SettingItem("MIUIX Compose", "HyperOS 风格组件、图标与模糊效果")
-                SettingItem("Jetpack Compose", "Android 声明式界面")
-                SettingItem("Material Kolor", "预设色与 HyperOS 背景配色")
+            SettingsSection(topLabel = "Используемые библиотеки", containerAlpha = 0.5f + progress * 0.5f) {
+                SettingItem("LSPosed API", "API среды выполнения модуля 102", onClick = ::onApiTap)
+                SettingItem("MIUIX Compose", "Компоненты, иконки и размытие в стиле HyperOS")
+                SettingItem("Jetpack Compose", "Декларативный UI для Android")
+                SettingItem("Material Kolor", "Предустановленные цвета и фоновая палитра HyperOS")
             }
     }
     Box(Modifier.fillMaxSize()) {
@@ -884,27 +884,27 @@ internal fun UpdateCheckDialog(
     onOpenRelease: (String) -> Unit,
 ) {
     val title = when (result) {
-        is UpdateCheckResult.Available -> "发现新版本"
-        UpdateCheckResult.Latest -> "已是最新版本"
-        UpdateCheckResult.Unavailable -> "暂时无法检查更新"
+        is UpdateCheckResult.Available -> "Доступна новая версия"
+        UpdateCheckResult.Latest -> "Установлена последняя версия"
+        UpdateCheckResult.Unavailable -> "Не удалось проверить обновления"
     }
     val summary = when (result) {
-        is UpdateCheckResult.Available -> "HyperModifier v${result.versionName} 已发布。"
-        UpdateCheckResult.Latest -> "当前使用的是 v${BuildConfig.VERSION_NAME}。"
-        UpdateCheckResult.Unavailable -> "请检查网络连接，或稍后在 GitHub Release 页面重试。"
+        is UpdateCheckResult.Available -> "Вышла новая версия HyperModifier v${result.versionName}."
+        UpdateCheckResult.Latest -> "Вы используете актуальную версию v${BuildConfig.VERSION_NAME}."
+        UpdateCheckResult.Unavailable -> "Проверьте подключение к интернету или повторите попытку позже на странице GitHub Releases."
     }
     DeadlinerMiuixDialog(true, title, summary, onDismiss) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            TextButton("关闭", onDismiss, modifier = Modifier.weight(1f))
+            TextButton("Закрыть", onDismiss, modifier = Modifier.weight(1f))
             if (result is UpdateCheckResult.Available) {
                 Button(
                     onClick = { onOpenRelease(result.releaseUrl) },
                     modifier = Modifier.weight(1f),
                     colors = ButtonDefaults.buttonColorsPrimary(),
-                ) { Text("查看发布") }
+                ) { Text("Открыть релиз") }
             }
         }
     }
@@ -921,7 +921,7 @@ internal fun UpdateCheckDialog(
     Column(Modifier.fillMaxSize().verticalScroll(scrollState).padding(padding).padding(horizontal = 16.dp).padding(bottom = 82.dp)) { content() }
 }
 
-@Composable private fun AboutAppHeader(onCheckUpdate: () -> Unit, checking: Boolean, compact: Boolean = false) = Column(Modifier.fillMaxWidth().height(if (compact) 260.dp else 404.dp).padding(top = if (compact) 36.dp else 180.dp, bottom = 28.dp).clickable(enabled = !checking, role = androidx.compose.ui.semantics.Role.Button, onClickLabel = "检查更新", onClick = onCheckUpdate), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+@Composable private fun AboutAppHeader(onCheckUpdate: () -> Unit, checking: Boolean, compact: Boolean = false) = Column(Modifier.fillMaxWidth().height(if (compact) 260.dp else 404.dp).padding(top = if (compact) 36.dp else 180.dp, bottom = 28.dp).clickable(enabled = !checking, role = androidx.compose.ui.semantics.Role.Button, onClickLabel = "Проверить обновления", onClick = onCheckUpdate), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
     // Compose's painterResource cannot load the launcher's v26 adaptive-icon variant.
     Image(
         painter = painterResource(R.drawable.ic_about_hypermodifier),
@@ -930,7 +930,7 @@ internal fun UpdateCheckDialog(
         contentScale = ContentScale.Fit,
     )
     Text("HyperModifier", style = MiuixTheme.textStyles.title1, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
-    Text(if (checking) "正在检查更新…" else "v${BuildConfig.VERSION_NAME} · 点击检查更新", color = MiuixTheme.colorScheme.onSurfaceVariantSummary)
+    Text(if (checking) "Проверка обновлений…" else "v${BuildConfig.VERSION_NAME} · Нажмите для проверки обновлений", color = MiuixTheme.colorScheme.onSurfaceVariantSummary)
 }
 
 private fun settingNumber(value: Float): String =
