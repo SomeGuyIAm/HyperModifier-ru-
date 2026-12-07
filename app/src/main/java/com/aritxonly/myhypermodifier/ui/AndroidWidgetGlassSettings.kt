@@ -65,7 +65,7 @@ internal fun AndroidWidgetGlassSettingsPage(
             if (tab == 0 || apps == null) apps = withContext(Dispatchers.IO) { loadGlassWidgetApps(context) }
             if (tab == 1) instances = requestDesktopWidgetInstances(context)
         } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
-        } catch (failure: Exception) { error = failure.message ?: "Ошибка чтения, обновите и повторите попытку" }
+        catch (failure: Exception) { error = failure.message ?: "Ошибка чтения, обновите и повторите попытку" }
         finally { loading = false; refreshing = false }
     }
     LaunchedEffect(scroll) {
